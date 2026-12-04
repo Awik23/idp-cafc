@@ -126,6 +126,17 @@
 .back a:hover{text-decoration:underline}
   @keyframes itemflash{0%{box-shadow:0 0 0 0 rgba(199,21,62,0)}15%{box-shadow:0 0 0 3px rgba(199,21,62,.55)}100%{box-shadow:0 0 0 0 rgba(199,21,62,0)}}
   .item.flash{animation:itemflash 1.5s ease-out;border-radius:12px}
+
+  /* Omluvit se */
+  .omlbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px dashed var(--hair-strong);border-radius:12px;padding:12px 15px;margin:12px 0 4px}
+  .omlbar p{margin:0;font-size:14px;color:var(--muted);flex:1;min-width:200px}
+  .omlbar .btn{padding:10px 16px}
+  .omlnote{background:var(--warn-bg);color:var(--ink);border-radius:12px;padding:11px 14px;margin:12px 0 4px;font-size:14px}
+  .omlnote b{color:var(--warn)}
+  .oml h1{margin-bottom:6px}
+  .oml .lbl{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--faint);margin:16px 0 7px}
+  .oml textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:var(--surface);border:1px solid var(--hair-strong);border-radius:10px;padding:10px 11px;resize:vertical;min-height:54px}
+  .oml textarea:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
 </style>
 </head>
 <body>
@@ -176,6 +187,11 @@
       </div>
       <div class="field weekfield" style="margin:0"><label for="pweek" id="pweekLab">Za který týden</label><input id="pweek" type="week"></div>
     </div>
+    <div class="omlnote" id="omlNote" hidden></div>
+    <div class="omlbar" id="omlBar">
+      <p>Tenhle týden nemůžeš — zranění, nemoc, školní akce, dovolená?</p>
+      <button class="btn" type="button" id="omlOpen">Omluvit se</button>
+    </div>
     <div class="progress"><div class="progress-bar"><span id="progFill"></span></div><span class="progress-txt" id="progTxt">0 / 0</span></div>
     <div class="meter" aria-live="polite">
       <div class="score" id="scoreNum">–<small> /10</small></div>
@@ -190,6 +206,23 @@
     <div class="actions">
       <button class="btn primary" type="button" id="submitBtn">Odeslat</button>
       <span class="msg" id="submitMsg"></span>
+    </div>
+  </div>
+
+  <!-- OMLUVA -->
+  <div id="omluva" class="card oml" hidden>
+    <h1>Omluvit se</h1>
+    <p class="lead" id="omlLead">Trenér uvidí, že jsi mimo a proč. Až budeš zpátky, vyplň check-in normálně.</p>
+    <span class="lbl">Proč jsi mimo?</span>
+    <div class="chips" id="omlDuvody"></div>
+    <span class="lbl">Jak dlouho?</span>
+    <select id="omlDelka"></select>
+    <span class="lbl">Poznámka pro trenéra (nepovinné)</span>
+    <textarea id="omlPozn" maxlength="140" placeholder="Např. natažený sval, budu 2 týdny bez tréninku."></textarea>
+    <div class="actions">
+      <button class="btn primary" type="button" id="omlSend">Omluvit se</button>
+      <button class="btn" type="button" id="omlBack">Zpět</button>
+      <span class="msg" id="omlMsg"></span>
     </div>
   </div>
 
@@ -355,7 +388,7 @@ function buildSetup(){
   refresh();
 }
 
-function enterApp(){ show('app'); state.openTs=Date.now(); paintProfile(); try{document.getElementById('pweek').value=isoWeek(new Date());}catch(e){} render(); }
+function enterApp(){ show('app'); state.openTs=Date.now(); paintProfile(); try{document.getElementById('pweek').value=isoWeek(new Date());}catch(e){} render(); try{ omlNacti(); }catch(e){} }
 function paintProfile(){ const el=document.getElementById('prof');
   el.innerHTML=`<span class="who">${profile.jmeno} ${profile.prijmeni}</span><span class="lvchip">${LEVELS[cat]}</span><span class="team">${profile.klub} · ${profile.kategorie}</span><button class="edit" id="editBtn" type="button">Změnit</button>`;
   document.getElementById('editBtn').onclick=function(){ localStorage.removeItem('redlock_taping_profile'); profile=null; buildSetup(); };
@@ -528,6 +561,7 @@ function syncMode(){
     ? "Nemusíš psát romány. Stačí pár vět, ale ať jsou konkrétní."
     : "U každé otázky ťukni číslo 1–10. Co znamená 1 a co 10 máš vždycky napsané pod otázkou.";
   try{ zkontrolujDuplicitu(); }catch(e){}
+  try{ omlPoznamka(); }catch(e){}
 }
 
 /* ===== Režim ===== */
@@ -606,8 +640,91 @@ function setMsg(t,err){ const m=document.getElementById("submitMsg"); m.textCont
 document.getElementById("againBtn").onclick=function(){ location.href='./'; };
 
 /* ===== Utility ===== */
-function show(id){ ['loading','setup','app','done'].forEach(x=>document.getElementById(x).hidden=(x!==id)); }
+function show(id){ ['loading','setup','app','done','omluva'].forEach(x=>{ const el=document.getElementById(x); if(el) el.hidden=(x!==id); }); }
 function isoWeek(d){ const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const day=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day); const ys=new Date(Date.UTC(t.getUTCFullYear(),0,1)); const wk=Math.ceil((((t-ys)/86400000)+1)/7); return t.getUTCFullYear()+"-W"+String(wk).padStart(2,"0"); }
+
+/* ===== Omluvit se =====
+   Zápis jde do listu „Absence" (stejný backend). Hráč vybere důvod a délku,
+   trenér to v přehledu vidí a může to upravit. Týden se bere z pole „Za který týden". */
+const OML_DUVODY=["Zranění","Nemoc","Školní akce","Dovolená","Jiné"];
+let omlDuvod="", OML_ROWS=null;
+function wMon(o){ const m=String(o||"").match(/^(\d{4})-W(\d{1,2})$/); if(!m) return null;
+  const j4=new Date(Date.UTC(+m[1],0,4)); const dow=j4.getUTCDay()||7; const mon=new Date(j4); mon.setUTCDate(4-dow+1+(+m[2]-1)*7); return mon; }
+function wAdd(o,n){ const m=wMon(o); if(!m) return o; m.setUTCDate(m.getUTCDate()+7*n); return isoWeek(new Date(m.getUTCFullYear(),m.getUTCMonth(),m.getUTCDate())); }
+function wNum(o){ const m=String(o||"").match(/W(\d{1,2})$/); return m?Number(m[1]):""; }
+function wTxt(o){ const m=wMon(o); if(!m) return o; const e=new Date(m); e.setUTCDate(e.getUTCDate()+6);
+  return "týden "+wNum(o)+" ("+m.getUTCDate()+". "+(m.getUTCMonth()+1)+". – "+e.getUTCDate()+". "+(e.getUTCMonth()+1)+".)"; }
+function omlTyden(){ const v=(document.getElementById("pweek")||{}).value||""; return /^\d{4}-W\d{1,2}$/.test(v)?v:isoWeek(new Date()); }
+function omlJsonp(params,cb){
+  const fn="__oml"+Date.now()+Math.floor(Math.random()*1000); const s=document.createElement("script"); let hotovo=false;
+  const konec=function(r){ if(hotovo)return; hotovo=true; try{delete window[fn];}catch(e){} try{s.remove();}catch(e){} cb(r); };
+  window[fn]=function(r){ konec(r); }; s.onerror=function(){ konec(null); };
+  s.src=BACKEND_URL+"?"+params+"&callback="+fn+"&t="+Date.now(); document.body.appendChild(s);
+  setTimeout(function(){ konec(null); },15000);
+}
+function omlAktivni(rows){ const by={}; (rows||[]).forEach(function(a){ if(a&&a.id) by[a.id]=a; });
+  return Object.keys(by).map(function(k){return by[k];}).filter(function(a){ return String(a.stav||"aktivni")!=="zruseno"; }); }
+function omlPokryva(a,w){ return a.od<=w && (!a["do"] || w<=a["do"]); }
+function omlNacti(){
+  if(!profile) return;
+  omlJsonp("action=omluvy&facr_id="+encodeURIComponent(profile.facr_id),function(r){
+    OML_ROWS=(r&&r.ok&&Array.isArray(r.rows))?r.rows:null; omlPoznamka(); });
+}
+function omlPoznamka(){
+  const el=document.getElementById("omlNote"), bar=document.getElementById("omlBar");
+  const monthly=(mode==="mesic"); if(bar) bar.hidden=monthly;
+  if(!el) return; if(monthly||!OML_ROWS){ el.hidden=true; return; }
+  const w=omlTyden(); const a=omlAktivni(OML_ROWS).filter(function(x){return omlPokryva(x,w);}).pop();
+  if(!a){ el.hidden=true; return; }
+  el.innerHTML="<b>Na tenhle týden jsi omluvený</b> — "+a.duvod+(a["do"]&&a["do"]!==a.od?(" (do týdne "+wNum(a["do"])+")"):(!a["do"]?" (dlouhodobě)":""))+". Jestli jsi zpátky, check-in klidně vyplň.";
+  el.hidden=false;
+}
+function omlOtevri(){
+  omlDuvod=""; document.getElementById("omlPozn").value=""; document.getElementById("omlMsg").textContent="";
+  document.getElementById("omlMsg").className="msg";
+  const w=omlTyden();
+  document.getElementById("omlLead").textContent="Omluva od: "+wTxt(w)+". Trenér uvidí, že jsi mimo a proč. Až budeš zpátky, vyplň check-in normálně.";
+  const box=document.getElementById("omlDuvody"); box.innerHTML="";
+  OML_DUVODY.forEach(function(d){ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=d; b.setAttribute("aria-pressed","false");
+    b.onclick=function(){ omlDuvod=d; omlMsg("",false); box.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");}); };
+    box.appendChild(b); });
+  const sel=document.getElementById("omlDelka"); sel.innerHTML="";
+  [[0,"Jen tenhle týden"],[1,"2 týdny (do týdne "+wNum(wAdd(w,1))+")"],[2,"3 týdny (do týdne "+wNum(wAdd(w,2))+")"],[3,"4 týdny (do týdne "+wNum(wAdd(w,3))+")"],[5,"6 týdnů (do týdne "+wNum(wAdd(w,5))+")"]]
+    .forEach(function(x){ const o=document.createElement("option"); o.value=x[0]; o.textContent=x[1]; sel.appendChild(o); });
+  show("omluva"); window.scrollTo(0,0);
+}
+function omlMsg(t,err){ const m=document.getElementById("omlMsg"); m.textContent=t; m.className="msg"+(err?" err":""); }
+function omlOdesli(){
+  if(!omlDuvod){ omlMsg("Vyber, proč jsi mimo.",true); return; }
+  const btn=document.getElementById("omlSend"); btn.disabled=true; omlMsg("Odesílám…",false);
+  const w=omlTyden(), n=Number(document.getElementById("omlDelka").value)||0;
+  const id="h"+profile.facr_id+"-"+Date.now();
+  const payload={action:"absence",id:id,facr_id:profile.facr_id,prijmeni:profile.prijmeni,jmeno:profile.jmeno,kategorie:profile.kategorie,
+    od:w,"do":n?wAdd(w,n):w,duvod:omlDuvod,poznamka:document.getElementById("omlPozn").value.trim(),zapsal:"hrac",stav:"aktivni"};
+  // nejdřív ověřit, že backend omluvy umí (stará verze by řádek zapsala jinam)
+  omlJsonp("action=ping",function(r){
+    if(!r||!r.ok||!r.abs){ btn.disabled=false; omlMsg("Omluva teď nejde odeslat. Napiš to prosím trenérovi.",true); return; }
+    fetch(BACKEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+      .then(function(){ omlOver(id,payload,0); }).catch(function(){ omlOver(id,payload,0); });
+  });
+}
+function omlOver(id,payload,pokus){
+  if(pokus>6){ document.getElementById("omlSend").disabled=false; omlMsg("Nepodařilo se ověřit, že se omluva uložila. Zkus to znovu.",true); return; }
+  setTimeout(function(){
+    omlJsonp("action=omluvy&facr_id="+encodeURIComponent(profile.facr_id),function(r){
+      if(r&&r.ok&&Array.isArray(r.rows)&&r.rows.some(function(a){return a.id===id;})){
+        OML_ROWS=r.rows; document.getElementById("omlSend").disabled=false;
+        const d=document.getElementById("doneMsg");
+        if(d) d.textContent="Omluveno ("+payload.duvod+(payload["do"]!==payload.od?(", do týdne "+wNum(payload["do"])):"")+"). Trenér to uvidí. Až budeš zpátky, vyplň check-in normálně.";
+        show("done"); return; }
+      omlOver(id,payload,pokus+1);
+    });
+  }, pokus===0?1200:1800);
+}
+document.getElementById("omlOpen").onclick=omlOtevri;
+document.getElementById("omlBack").onclick=function(){ show("app"); };
+document.getElementById("omlSend").onclick=omlOdesli;
+(function(){ const i=document.getElementById("pweek"); if(i) i.addEventListener("change",omlPoznamka); })();
 
 /* ===== Start ===== */
 loadRoster();

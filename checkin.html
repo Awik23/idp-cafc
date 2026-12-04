@@ -119,6 +119,66 @@
   .howto .hw-item{padding:4px 0 4px 14px;border-left:2px solid var(--hair-strong);margin:5px 0}
   .howto .hw-sub{font-weight:700;margin:14px 0 4px}
   .howto .hw-note{margin-top:14px;color:var(--muted);font-size:12.5px}
+
+  /* --- absence --- */
+  .nchip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .gchip{color:var(--ink);background:var(--surface-2);border-color:var(--hair)}
+  .chip .cnt{font-family:"Barlow",sans-serif;font-weight:500;font-size:12px;color:var(--muted)}
+  .nchip .cnt{color:var(--crit)}
+  .lnk{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.18);text-underline-offset:3px}
+  .lnk:hover{text-decoration-color:currentColor}
+  .mini{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;border-radius:99px;padding:3px 9px;border:1px solid var(--crit);background:#fff;color:var(--crit);cursor:pointer}
+  .mini:hover{background:var(--crit);color:#fff}
+  .cardhead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .cardhead>div{flex:1;min-width:220px}
+  .tcrit{color:var(--crit);font-weight:700}
+  /* --- šipky U1 --- */
+  .zm{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+  .zm small{font-family:"Barlow",sans-serif;font-weight:500;font-size:11.5px}
+  .z-up{color:var(--good)} .z-down{color:var(--crit)} .z-vysv,.z-tym,.z-eq,.z-na{color:var(--faint)}
+  tr.klik{cursor:pointer}
+  /* --- karta --- */
+  body.noscroll{overflow:hidden}
+  .karta{position:fixed;inset:0;z-index:50;background:var(--ground);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .kbar-top{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--hair);padding:10px 0}
+  .kbar-top .wrap{display:flex;align-items:center;gap:10px;padding-bottom:0}
+  .khead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .khead>div{flex:1;min-width:220px}
+  .kname{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;line-height:1.05;color:var(--brand)}
+  .kmeta{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .kctl .f{min-width:150px}
+  .hl{list-style:none;margin:0;padding:0}
+  .hl li{padding:8px 0 8px 13px;border-left:3px solid var(--hair-strong);margin:6px 0;font-size:14.5px;line-height:1.4}
+  .hl .hl-crit{border-color:var(--crit)} .hl .hl-warn{border-color:var(--warn)} .hl .hl-good{border-color:var(--good)} .hl .hl-info{border-color:var(--hair-strong)}
+  .ktab td,.ktab th{padding:7px 8px;font-size:13.5px}
+  .ktab td:first-child{white-space:nowrap}
+  .ktab .tg{font-size:11px;color:var(--muted);min-width:70px;line-height:1.25}
+  .c-crit,.c-warn,.c-top,.pad{display:inline-block;min-width:22px;text-align:center;border-radius:6px;padding:1px 5px;font-weight:700}
+  .c-crit{background:var(--crit-bg);color:var(--crit)} .c-warn{background:var(--warn-bg);color:var(--warn)} .c-top{background:var(--good-bg);color:var(--good)}
+  .dotst{display:inline-block;width:10px;height:10px;border-radius:50%}
+  .dotst.b-good{background:var(--good)} .dotst.b-warn{background:var(--warn)} .dotst.b-crit{background:var(--crit)}
+  .omc{font-size:11px;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:1px 5px}
+  .neoc{border:0;background:var(--crit-bg);color:var(--crit);font-weight:700;border-radius:6px;padding:1px 7px;cursor:pointer}
+  .kline2{fill:none;stroke:var(--faint);stroke-width:2;stroke-dasharray:5 4}
+  .kbar{fill:var(--hair-strong);opacity:.7}
+  .mk-oml{fill:var(--surface-2);stroke:var(--faint);stroke-width:1.5}
+  .mk-txt{font-size:9.5px;font-weight:700;fill:var(--muted);font-family:"Barlow",sans-serif}
+  .mk-neo{font-size:15px;font-weight:700;fill:var(--crit)}
+  .lg{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:2px}
+  .lg-p{background:var(--brand)} .lg-t{background:var(--faint)} .lg-b{background:var(--hair-strong);height:9px}
+  /* --- dialog --- */
+  .dlg{position:fixed;inset:0;z-index:80;background:rgba(28,28,30,.45);display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow-y:auto}
+  .dlg-box{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;max-width:520px;width:100%}
+  .dlg-box .lblx{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--faint);margin:14px 0 6px}
+  .chipb{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:13.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--hair-strong);border-radius:99px;padding:7px 13px;cursor:pointer;margin:0 6px 6px 0}
+  .chipb[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .dlg-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn.danger{color:var(--crit);border-color:var(--crit)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:90;max-width:90vw}
+  .toast.on{opacity:1;transform:translate(-50%,0)} .toast.err{background:var(--crit)}
+  .fgrid{margin-top:4px}
+  .fgrid .f{min-width:150px}
+  .fgrid .f.n{min-width:80px;max-width:110px}
 </style>
 </head>
 <body>
@@ -167,6 +227,7 @@
 
     <div class="kpis">
       <div class="kpi"><div class="lbl">Vyplnilo</div><div class="num" id="kVypl">–</div><div class="note" id="kVyplNote"></div></div>
+      <div class="kpi" id="kNeomlBox"><div class="lbl">Neomluveno</div><div class="num" id="kNeoml">–</div><div class="note" id="kNeomlNote"></div></div>
       <div class="kpi"><div class="lbl">Průměr týmu</div><div class="num" id="kPrum">–</div><div class="note" id="kPrumNote"></div></div>
       <div class="kpi" id="kFlagBox"><div class="lbl">Náročný týden</div><div class="num" id="kFlag">–</div><div class="note">hráčů v červené zóně</div></div>
       <div class="kpi"><div class="lbl">Zátěž týdne</div><div class="num" id="kLoad">–</div><div class="note">průměr, 1 lehký – 10 vyčerpávající</div></div>
@@ -184,27 +245,39 @@
         <div class="hw-item">vysoká zátěž + <b>držící</b> pohoda = zvládají, adaptují se 👍</div>
         <div class="hw-item">vysoká zátěž + <b>padající</b> pohoda = přetížení, uber ⚠️</div>
         <div class="hw-item">nízká zátěž + nízká pohoda = problém není z tréninku (škola / spánek / hlava)</div>
+        <div class="hw-item"><b>Neomluveno</b> — kdo nevyplnil a neomluvil se (ani sám přes „Omluvit se", ani ty přes „Zapsat omluvu"). Omluvení se nepočítají do čísel. U jména vidíš, kolikrát za sezonu už nevyplnil bez omluvy.</div>
+        <div class="hw-item"><b>Změna (šipka)</b> — hráč proti svému normálu (posledních až 6 týdnů), ne proti minulému týdnu. Šedá = vysvětlitelné (těžší týden nebo posun celého týmu), červená ▼ = nevysvětlený pokles, zelená ▲ = lepší. Potřebuje aspoň 3 týdny dat.</div>
+        <div class="hw-item"><b>Karta</b> — klik na hráče (nebo „Karta týmu") otevře historii za zvolené období, porovnání s jiným obdobím a výtah „na co nezapomenout".</div>
         <p class="hw-note">První týdny ber jako sběr dat: čti hlavně červenou zónu a jména v tabulce. Průměry a trend (sloupec <b>TREND</b> u hráče, týmový graf) začnou dávat smysl, až bude vyplňovat víc kluků a naskočí víc týdnů.</p>
       </div>
     </details>
 
-    <!-- NEVYPLNILI -->
+    <!-- NEOMLUVENO -->
     <div class="card">
-      <h2>Kdo nevyplnil</h2>
-      <p class="sub" id="chybiSub"></p>
-      <div class="chips" id="chybi"></div>
+      <h2>Neomluveno</h2>
+      <p class="sub" id="neomlSub"></p>
+      <div class="chips" id="neomlChips"></div>
+    </div>
+
+    <!-- OMLUVENO -->
+    <div class="card" id="omlCard" hidden>
+      <h2>Omluveno</h2>
+      <p class="sub">Nepočítají se do čísel. Klikni na jméno → upravit nebo zrušit omluvu.</p>
+      <div class="chips" id="omlChips"></div>
     </div>
 
     <!-- TABULKA HRÁČŮ -->
     <div class="card">
-      <h2>Hráči v tomhle týdnu</h2>
-      <p class="sub">Seřazeno od nejhoršího průměru. Trend ukazuje posledních 6 týdnů.</p>
+      <div class="cardhead"><div><h2>Hráči v tomhle týdnu</h2>
+      <p class="sub">Seřazeno od nejhoršího průměru, neomluvení na konci. Klikni na hráče → jeho karta.</p></div>
+      <button class="btn" type="button" id="tymKarta">Karta týmu</button></div>
       <div class="tbl-wrap">
         <table>
           <thead><tr>
             <th>Hráč</th>
             <th class="num">Průměr</th>
             <th>Stav</th>
+            <th>Změna</th>
             <th>Trend</th>
             <th>Nejslabší / mimo fotbal</th>
             <th class="num">Zátěž</th>
@@ -214,6 +287,28 @@
         </table>
       </div>
       <p class="legenda" id="legenda"></p>
+    </div>
+
+    <!-- HLEDAT -->
+    <div class="card" id="hledatCard">
+      <h2>Hledat</h2>
+      <p class="sub">Najdi kohokoli podle čehokoli — třeba kdo měl v listopadu nejhorší chuť do fotbalu, kdo má průměr pod 5, kdo měl stres 8+ aspoň 2×.</p>
+      <div class="controls fgrid">
+        <div class="f"><label class="fl" for="hObd">Období</label><select id="hObd"></select></div>
+        <div class="f" id="hVlastni" hidden style="display:flex;gap:8px;min-width:300px">
+          <div style="flex:1"><label class="fl" for="hOd">Od</label><select id="hOd"></select></div>
+          <div style="flex:1"><label class="fl" for="hDo">Do</label><select id="hDo"></select></div>
+        </div>
+        <div class="f"><label class="fl" for="hCo">Co</label><select id="hCo"></select></div>
+        <div class="f" id="hJakW"><label class="fl" for="hJak">Jak počítat</label><select id="hJak">
+          <option value="avg">Průměr za období</option><option value="min">Nejhorší týden</option><option value="cnt">Kolikrát splnil podmínku</option></select></div>
+        <div class="f n"><label class="fl" for="hOp">Podmínka</label><select id="hOp"><option value="">—</option><option value="<=">≤</option><option value=">=">≥</option></select></div>
+        <div class="f n"><label class="fl" for="hVal">Hodnota</label><input id="hVal" type="number" step="0.5" min="0" max="30" inputmode="decimal"></div>
+        <div class="f n" id="hNW" hidden><label class="fl" for="hN">Aspoň ×</label><input id="hN" type="number" min="1" max="30" value="2" inputmode="numeric"></div>
+        <div class="f"><label class="fl" for="hSort">Řadit</label><select id="hSort"><option value="worst">Od nejhoršího</option><option value="best">Od nejlepšího</option><option value="jmeno">Podle jména</option></select></div>
+        <div><button class="btn primary" type="button" id="hGo">Hledat</button></div>
+      </div>
+      <div id="hOut"></div>
     </div>
 
     <!-- GRAF -->
@@ -243,6 +338,35 @@
     <div class="back"><a href="./">‹ Zpět na rozcestník</a> &nbsp;·&nbsp; <a href="./dashboard.html">Rozvojové plány (IDP) ›</a></div>
   </div>
 </div>
+
+<!-- KARTA HRÁČE / TÝMU -->
+<div class="karta" id="karta" hidden>
+  <div class="kbar-top"><div class="wrap"><button class="btn" type="button" id="kClose">‹ Zpět na přehled</button></div></div>
+  <div class="wrap" id="kartaBody"></div>
+</div>
+
+<!-- DIALOG OMLUVY -->
+<div class="dlg" id="dlg" hidden>
+  <div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+    <h2 id="dlgT">Zapsat omluvu</h2>
+    <p class="sub" id="dlgS"></p>
+    <span class="lblx">Důvod</span>
+    <div id="dlgDuv"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><label class="lblx" for="dlgOd">Od týdne</label><select id="dlgOd"></select></div>
+      <div style="flex:1;min-width:200px"><label class="lblx" for="dlgDo">Jak dlouho</label><select id="dlgDo"></select></div>
+    </div>
+    <label class="lblx" for="dlgPoz">Poznámka (nepovinné)</label>
+    <input id="dlgPoz" type="text" maxlength="140" placeholder="např. natržený sval, návrat cca za 3 týdny">
+    <div class="dlg-act">
+      <button class="btn primary" type="button" id="dlgSave">Uložit omluvu</button>
+      <button class="btn danger" type="button" id="dlgDel" hidden>Zrušit omluvu</button>
+      <button class="btn" type="button" id="dlgClose">Zavřít</button>
+    </div>
+    <p class="msg" id="dlgMsg"></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ===== Konfigurace ===== */
@@ -317,12 +441,16 @@ function nacti(){
   const lm = document.getElementById('loadMsg');
   lm.className = 'msg'; lm.textContent = 'Načítám data…';
   let hotovo = 0, chyba = false;
-  const dost = () => { if (++hotovo === 2) { if (chyba && !ROWS.length) selhalo(); else { postav(); show('app'); } } };
+  const dost = () => { if (++hotovo === 2) { if (chyba && !ROWS.length) selhalo(); else { buildIndex(); postav(); show('app'); if (K) renderKarta(); } } };
   jsonp(TAPING_URL + '?action=data', r => {
-    if (r && r.ok && Array.isArray(r.rows)) ROWS = r.rows; else chyba = true;
+    if (r && r.ok && Array.isArray(r.rows)) {
+      ROWS = r.rows;
+      ABS_OK = Array.isArray(r.absence);
+      ABS_RAW = ABS_OK ? r.absence : [];
+    } else chyba = true;
     dost();
   });
-  jsonp(ROSTER_URL + '?action=taping&club=' + encodeURIComponent(ROSTER_CLUB), r => {
+  jsonp(ROSTER_URL + '?action=taping&status=vse&club=' + encodeURIComponent(ROSTER_CLUB), r => {
     if (r && r.ok && Array.isArray(r.players)) ROSTER = r.players; else chyba = true;
     dost();
   });
@@ -352,10 +480,10 @@ function prekresliTydny(){
   const prev = sel.value;
   TYDNY = [...new Set(ROWS.filter(r => r.typ === 'tyden' && (!tym || r.kategorie === tym)).map(r => r.obdobi))]
             .filter(Boolean).sort();
-  sel.innerHTML = TYDNY.length
-    ? TYDNY.slice().reverse().map(o => '<option value="' + esc(o) + '">' + esc(obdobiLabel(o)) + '</option>').join('')
-    : '<option value="">— zatím žádná data —</option>';
-  if (prev && TYDNY.indexOf(prev) >= 0) sel.value = prev;
+  const volby = [...new Set(TYDNY.map(wNorm).concat([wNow()]))].sort();
+  sel.innerHTML = volby.slice().reverse().map(o => '<option value="' + esc(o) + '">' + esc(obdobiLabel(o)) + (o === wNow() ? ' (tento)' : '') + '</option>').join('');
+  if (prev && volby.indexOf(wNorm(prev)) >= 0) sel.value = wNorm(prev);
+  else if (TYDNY.length) sel.value = wNorm(TYDNY[TYDNY.length - 1]);
 }
 
 /* Poslední vyplnění každého hráče za dané období (duplicity: platí to poslední) */
@@ -409,84 +537,198 @@ function nejslabsi(r){
     .join(', ');
 }
 
+/* ===== Týdny (ISO) ===== */
+function wParse(o){ const m = String(o||'').match(/^(\d{4})-W(\d{1,2})$/); return m ? { y: +m[1], w: +m[2] } : null; }
+function wNorm(o){ const p = wParse(o); return p ? (p.y + '-W' + String(p.w).padStart(2,'0')) : String(o||''); }
+function wMonday(o){ const p = wParse(o); if (!p) return null; const j4 = new Date(Date.UTC(p.y,0,4)); const dow = j4.getUTCDay() || 7; const m = new Date(j4); m.setUTCDate(4 - dow + 1 + (p.w - 1) * 7); return m; }
+function wFromDate(d){ const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const ys = new Date(Date.UTC(t.getUTCFullYear(),0,1)); const wk = Math.ceil((((t - ys) / 86400000) + 1) / 7); return t.getUTCFullYear() + '-W' + String(wk).padStart(2,'0'); }
+function wAdd(o, n){ const m = wMonday(o); if (!m) return o; m.setUTCDate(m.getUTCDate() + 7 * n); return wFromDate(m); }
+function wCmp(a, b){ a = wNorm(a); b = wNorm(b); return a < b ? -1 : (a > b ? 1 : 0); }
+function wNow(){ const d = new Date(); return wFromDate(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))); }
+function wRange(od, doW){ const out = []; let w = wNorm(od), g = 0; while (wCmp(w, doW) <= 0 && g < 300) { out.push(w); w = wAdd(w, 1); g++; } return out; }
+function wMonth(o){ const m = wMonday(o); if (!m) return ''; m.setUTCDate(m.getUTCDate() + 3); return m.getUTCFullYear() + '-M' + String(m.getUTCMonth() + 1).padStart(2,'0'); }
+function wShort(o){ const p = wParse(o); return p ? ('t' + p.w) : String(o||''); }
+function wDates(o){ const m = wMonday(o); if (!m) return ''; const e = new Date(m); e.setUTCDate(e.getUTCDate() + 6); return m.getUTCDate() + '. ' + (m.getUTCMonth()+1) + '. – ' + e.getUTCDate() + '. ' + (e.getUTCMonth()+1) + '.'; }
+function mNorm(o){ const m = String(o||'').match(/^(\d{4})-M(\d{1,2})$/); return m ? (m[1] + '-M' + String(+m[2]).padStart(2,'0')) : ''; }
+function mWeeks(M){ const m = String(M).match(/^(\d{4})-M(\d{2})$/); if (!m) return []; let w = wAdd(wFromDate(new Date(Date.UTC(+m[1], +m[2]-1, 1))), -1); const out = []; for (let i = 0; i < 7; i++) { if (wMonth(w) === M) out.push(w); w = wAdd(w, 1); } return out; }
+function mPrev(M){ const m = String(M).match(/^(\d{4})-M(\d{2})$/); let y = +m[1], mm = +m[2] - 1; if (mm < 1) { mm = 12; y--; } return y + '-M' + String(mm).padStart(2,'0'); }
+function median(a){ if (!a.length) return null; const s = a.slice().sort((x,y)=>x-y); const k = Math.floor(s.length/2); return s.length % 2 ? s[k] : (s[k-1] + s[k]) / 2; }
+function mean(a){ return a.length ? a.reduce((x,y)=>x+y,0) / a.length : null; }
+function f1(x){ return x === null || x === undefined ? '–' : (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); }
+function jmeno(p){ return (p.prijmeni || '') + ' ' + (p.jmeno || ''); }
+
+/* ===== Index dat: poslední vyplnění hráče za týden ===== */
+let IDX = {}, ABS_RAW = [], ABS = [], ABS_OK = false, ALLW = [];
+function buildIndex(){
+  IDX = {};
+  ROWS.forEach(r => {
+    if (r.typ !== 'tyden') return;
+    const w = wNorm(r.obdobi); if (!wParse(w)) return;
+    const id = String(r.facr_id); const m = (IDX[w] = IDX[w] || {});
+    const cur = m[id];
+    if (!cur) { m[id] = r; return; }
+    const a = num(r.poradi) || 0, b = num(cur.poradi) || 0;
+    if (a > b || (a === b && String(r.timestamp) >= String(cur.timestamp))) m[id] = r;
+  });
+  const by = {};
+  ABS_RAW.forEach(a => { if (a && a.id) by[a.id] = a; });           // poslední řádek daného id platí
+  ABS = Object.keys(by).map(k => by[k]).filter(a => String(a.stav || 'aktivni') !== 'zruseno')
+    .map(a => Object.assign({}, a, { facr_id: String(a.facr_id).trim(), od: wNorm(a.od), do: a.do ? wNorm(a.do) : '' }));
+  const datW = Object.keys(IDX).sort();
+  const first = datW.length ? datW[0] : wNow();
+  const last = wCmp(datW.length ? datW[datW.length-1] : wNow(), wNow()) > 0 ? datW[datW.length-1] : wNow();
+  ALLW = wRange(first, last);
+}
+function rowOf(w, id){ const m = IDX[wNorm(w)]; return m ? (m[String(id)] || null) : null; }
+function rosterStatusMimo(p){ const st = String(p.status||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase(); return st && st !== 'aktivni' && st.indexOf('neaktiv') < 0; }
+function absOf(id, w){
+  id = String(id); w = wNorm(w);
+  const hit = ABS.filter(a => a.facr_id === id && wCmp(a.od, w) <= 0 && (!a.do || wCmp(w, a.do) <= 0)).pop();
+  if (hit) return hit;
+  // přechodně: status v Kadrech (Zraněný…) = omluven ve všech týdnech bez vlastní omluvy
+  const p = ROSTER.find(x => String(x.facr_id) === id);
+  if (p && rosterStatusMimo(p)) return { id: 'kadr-' + id, facr_id: id, od: w, do: '', duvod: p.status, zapsal: 'kadr', virtual: true };
+  return null;
+}
+/* stav hráče v týdnu: vyplnil / omluven / neomluven / budouci */
+function stavTydne(id, w){
+  const r = rowOf(w, id), a = absOf(id, w);
+  if (r) return { k: 'vyplnil', r, a };
+  if (a) return { k: 'omluven', a };
+  if (wCmp(w, wNow()) > 0) return { k: 'budouci' };
+  return { k: 'neomluven' };
+}
+function aktivniSoupiska(tym){
+  const _ns = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+  return ROSTER.filter(p => (!tym || p.kategorie === tym) && _ns(p.status).indexOf('neaktiv') < 0)
+    .sort((a, b) => jmeno(a).localeCompare(jmeno(b), 'cs'));
+}
+/* týdny, ve kterých tým check-in dělal (pro počítání „neomluveno") — jen uzavřené */
+function tymoveTydny(tym){ return TYDNY.map(wNorm).filter(w => wCmp(w, wNow()) < 0); }
+function sezonaHrace(id, tym){
+  const out = { vypl: 0, oml: 0, neoml: 0, neomlW: [], duvody: {} };
+  tymoveTydny(tym).forEach(w => {
+    const s = stavTydne(id, w);
+    if (s.k === 'vyplnil') out.vypl++;
+    else if (s.k === 'omluven') { out.oml++; out.duvody[s.a.duvod] = (out.duvody[s.a.duvod] || 0) + 1; }
+    else if (s.k === 'neomluven') { out.neoml++; out.neomlW.push(w); }
+  });
+  return out;
+}
+function teamAvg(w, tym){
+  const m = IDX[wNorm(w)] || {};
+  const s = Object.keys(m).map(k => m[k]).filter(r => !tym || r.kategorie === tym).map(skore).filter(x => x !== null);
+  return mean(s);
+}
+function zatezTydne(r){ const a = [num(r.load), num(r.offload)].filter(x => x !== null); return mean(a); }
+
+/* ===== U1: šipka vůči normálu hráče (+ kontext náročnosti a týmu) ===== */
+function zmena(id, w, tym){
+  w = wNorm(w);
+  const r = rowOf(w, id); if (!r) return null;
+  const s = skore(r); if (s === null) return null;
+  const pred = TYDNY.map(wNorm).filter(x => wCmp(x, w) < 0).slice(-6);
+  const hist = pred.map(x => { const rr = rowOf(x, id); return rr ? { w: x, s: skore(rr), z: zatezTydne(rr), t: teamAvg(x, tym) } : null; })
+    .filter(x => x && x.s !== null);
+  if (hist.length < 3) return { sym: '—', cls: 'z-na', txt: 'málo dat (potřeba 3 týdny)', short: 'málo dat' };
+  const base = median(hist.map(x => x.s));
+  const mad = median(hist.map(x => Math.abs(x.s - base)));
+  const thr = Math.max(1, 1.5 * mad);
+  const d = s - base;
+  const tNow = teamAvg(w, tym), tBase = median(hist.map(x => x.t).filter(x => x !== null));
+  const td = (tNow !== null && tBase !== null) ? tNow - tBase : 0;
+  const zNow = zatezTydne(r), zBase = median(hist.map(x => x.z).filter(x => x !== null));
+  const dz = (zNow !== null && zBase !== null) ? zNow - zBase : 0;
+  const zakl = 'normál ' + f1(base) + ' → teď ' + f1(s);
+  if (Math.abs(d) < thr) return { sym: '=', cls: 'z-eq', txt: 'v jeho normálu (' + zakl + ')', short: 'v normálu', d, base };
+  if (Math.sign(td) === Math.sign(d) && Math.abs(d - td) < thr) return { sym: d < 0 ? '▼' : '▲', cls: 'z-tym', txt: 'posun celého týmu (' + zakl + ', tým ' + (td > 0 ? '+' : '') + f1(td) + ')', short: 'celý tým', d, base };
+  if (d > 0) return { sym: '▲', cls: 'z-up', txt: 'lepší než jeho normál (' + zakl + ')', short: 'lepší', d, base };
+  if (dz >= 1.5) return { sym: '▼', cls: 'z-vysv', txt: 'pokles, ale týden byl náročnější (' + zakl + ', náročnost +' + f1(dz) + ')', short: 'těžší týden', d, base };
+  return { sym: '▼', cls: 'z-down', txt: 'nevysvětlený pokles (' + zakl + ', náročnost se nezvedla)', short: 'nevysvětlený pokles', d, base };
+}
+function zmenaHtml(z){ if (!z) return '<span class="slabe">—</span>'; return '<span class="zm ' + z.cls + '" title="' + esc(z.txt) + '">' + z.sym + ' <small>' + esc(z.short) + '</small></span>'; }
+
 /* ===== Hlavní vykreslení ===== */
 function prekresli(){
   const tym = document.getElementById('fTym').value;
-  const obdobi = document.getElementById('fTyden').value;
-  const soupiska = ROSTER.filter(p => !tym || p.kategorie === tym);
-  const vypl = posledniZaObdobi(tym, obdobi);
+  const obdobi = wNorm(document.getElementById('fTyden').value);
+  const vsichni = aktivniSoupiska(tym);
+  const radky = vsichni.map(p => ({ p, st: stavTydne(String(p.facr_id), obdobi) }));
+  const vypl = radky.filter(x => x.st.k === 'vyplnil');
+  const oml = radky.filter(x => x.st.k === 'omluven');
+  const neoml = radky.filter(x => x.st.k === 'neomluven' || x.st.k === 'budouci');
+  const dost = vsichni.length - oml.length;
+  const bezi = wCmp(obdobi, wNow()) >= 0;
 
   /* --- KPI --- */
-  const pocetVypl = Object.keys(vypl).length;
-  const celkem = soupiska.length;
-  document.getElementById('kVypl').textContent = celkem ? (pocetVypl + '/' + celkem) : String(pocetVypl);
-  document.getElementById('kVyplNote').textContent = celkem
-    ? (Math.round(pocetVypl / celkem * 100) + ' % soupisky')
+  document.getElementById('kVypl').textContent = vsichni.length ? (vypl.length + '/' + dost) : String(vypl.length);
+  document.getElementById('kVyplNote').textContent = vsichni.length
+    ? ((dost ? Math.round(vypl.length / dost * 100) : 0) + ' % dostupných' + (oml.length ? (' · ' + oml.length + ' omluveno') : ''))
     : 'soupiska se nenačetla';
+  document.getElementById('kNeoml').textContent = String(neoml.length);
+  document.getElementById('kNeomlBox').className = 'kpi' + (neoml.length ? ' alarm' : '');
+  document.getElementById('kNeomlNote').textContent = bezi ? 'týden ještě běží' : 'nevyplnili a neomluvili se';
 
-  const skoreList = Object.values(vypl).map(skore).filter(x => x !== null);
-  const prumer = skoreList.length ? skoreList.reduce((a, b) => a + b, 0) / skoreList.length : null;
+  const rows = vypl.map(x => x.st.r);
+  const skoreList = rows.map(skore).filter(x => x !== null);
+  const prumer = mean(skoreList);
   document.getElementById('kPrum').textContent = prumer === null ? '–' : prumer.toFixed(1);
   document.getElementById('kPrumNote').textContent = prumer === null ? 'zatím nic' : 'z 10, vyšší je lepší';
-
-  const kritickych = Object.values(vypl).filter(r => stav(r).c === 'b-crit').length;
+  const kritickych = rows.filter(r => stav(r).c === 'b-crit').length;
   document.getElementById('kFlag').textContent = String(kritickych);
   document.getElementById('kFlagBox').className = 'kpi' + (kritickych ? ' alarm' : '');
+  const loady = rows.map(r => num(r.load)).filter(x => x !== null);
+  document.getElementById('kLoad').textContent = loady.length ? mean(loady).toFixed(1) : '–';
 
-  const loady = Object.values(vypl).map(r => num(r.load)).filter(x => x !== null);
-  document.getElementById('kLoad').textContent = loady.length
-    ? (loady.reduce((a, b) => a + b, 0) / loady.length).toFixed(1) : '–';
-
-  /* --- Nevyplnili --- */
-  const chybi = soupiska.filter(p => !vypl[String(p.facr_id)]);
-  const box = document.getElementById('chybi');
-  document.getElementById('chybiSub').textContent =
-    !obdobi ? 'Zatím nejsou žádná data.'
-    : chybi.length ? (chybi.length + ' z ' + celkem + ' — ' + obdobiLabel(obdobi))
-    : 'Nikdo. Vyplnila celá soupiska.';
-  box.innerHTML = chibiHtml(chybi);
+  /* --- Neomluveno / Omluveno --- */
+  document.getElementById('neomlSub').textContent = !vsichni.length ? 'Soupiska se nenačetla.'
+    : neoml.length ? (neoml.length + ' z ' + dost + ' — ' + obdobiLabel(obdobi) + (bezi ? ' (týden ještě běží)' : ''))
+    : 'Nikdo. Všichni vyplnili nebo jsou omluvení.';
+  document.getElementById('neomlChips').innerHTML = neoml.length ? neoml.map(x => {
+    const id = String(x.p.facr_id), sez = sezonaHrace(id, tym);
+    return '<span class="chip nchip"><button type="button" class="lnk" data-karta="' + esc(id) + '">' + esc(jmeno(x.p)) + '</button>' +
+      (sez.neoml ? ' <span class="cnt" title="Za sezonu bez omluvy (uzavřené týdny)">' + sez.neoml + '× za sezonu</span>' : '') +
+      ' <button type="button" class="mini" data-omluva="' + esc(id) + '">Zapsat omluvu</button></span>';
+  }).join('') : '<span class="chip ok">Nikdo</span>';
+  const omlCard = document.getElementById('omlCard');
+  omlCard.hidden = !oml.length && !vypl.some(x => x.st.a);
+  document.getElementById('omlChips').innerHTML = oml.concat(vypl.filter(x => x.st.a)).map(x => {
+    const a = x.st.a, id = String(x.p.facr_id);
+    const doba = a.virtual ? 'status v Kadrech' : (a.do ? (a.do === a.od ? wShort(a.od) : (wShort(a.od) + '–' + wShort(a.do))) : ('od ' + wShort(a.od) + ', dlouhodobě'));
+    const kdo = a.zapsal === 'hrac' ? 'omluvil se sám' : (a.zapsal === 'trener' ? 'zapsal trenér' : '');
+    return '<span class="chip gchip">' + (a.virtual ? '' : '<button type="button" class="lnk" data-edit="' + esc(a.id) + '">') +
+      esc(jmeno(x.p)) + ' · ' + esc(a.duvod) + (a.virtual ? '' : '</button>') +
+      ' <span class="cnt">' + esc(doba) + (kdo ? ' · ' + kdo : '') + (a.poznamka ? ' · „' + esc(a.poznamka) + '"' : '') + '</span>' +
+      (x.st.k === 'vyplnil' ? ' ✓ vyplnil' : '') + '</span>';
+  }).join('');
 
   /* --- Tabulka --- */
-  const radky = soupiska.map(p => {
-    const r = vypl[String(p.facr_id)];
-    return { p, r, s: r ? skore(r) : null };
-  }).sort((a, b) => {
-    if (a.s === null && b.s === null) return (a.p.prijmeni || '').localeCompare(b.p.prijmeni || '', 'cs');
-    if (a.s === null) return 1;
-    if (b.s === null) return -1;
-    return a.s - b.s;
-  });
-  document.getElementById('tbody').innerHTML = radky.map(x => {
-    const st = stav(x.r);
-    const r = x.r;
-    const sek = r ? num(r.sekundy) : null;
-    const por = r ? (num(r.poradi) || 0) : 0;
-    return '<tr>' +
-      '<td><span class="who">' + esc(x.p.prijmeni) + ' ' + esc(x.p.jmeno) + '</span>' +
-        (por > 1 ? ' <span class="slabe">(' + por + '× )</span>' : '') + '</td>' +
+  const tab = vypl.map(x => ({ p: x.p, r: x.st.r, s: skore(x.st.r) }))
+    .sort((a, b) => (a.s === null ? 99 : a.s) - (b.s === null ? 99 : b.s))
+    .concat(neoml.map(x => ({ p: x.p, r: null, s: null, neoml: true })));
+  document.getElementById('tbody').innerHTML = tab.map(x => {
+    const r = x.r, st = x.neoml ? { t: 'Neomluveno', c: 'b-crit' } : stav(r);
+    const sek = r ? num(r.sekundy) : null, por = r ? (num(r.poradi) || 0) : 0;
+    const id = String(x.p.facr_id);
+    return '<tr class="klik" data-karta="' + esc(id) + '">' +
+      '<td><span class="who">' + esc(jmeno(x.p)) + '</span>' + (por > 1 ? ' <span class="slabe">(' + por + '×)</span>' : '') + '</td>' +
       '<td class="num"><span class="big">' + (x.s === null ? '–' : x.s.toFixed(1)) + '</span></td>' +
       '<td><span class="badge ' + st.c + '"><span class="dot"></span>' + st.t + '</span></td>' +
-      '<td>' + sparkline(String(x.p.facr_id), tym) + '</td>' +
+      '<td>' + (r ? zmenaHtml(zmena(id, obdobi, tym)) : '') + '</td>' +
+      '<td>' + sparkline(id, tym) + '</td>' +
       '<td class="slabe">' + (r ? (esc(nejslabsi(r) || '—') + (r.tagy ? '<div class="tagrow">🏷 ' + esc(r.tagy) + '</div>' : '')) : '—') + '</td>' +
       '<td class="num">' + (r && num(r.load) !== null ? num(r.load) : '–') + '</td>' +
       '<td class="num slabe">' + (sek === null ? '–' : (sek < 60 ? sek + ' s' : Math.round(sek / 60) + ' min')) + '</td>' +
     '</tr>';
   }).join('');
   document.getElementById('legenda').textContent =
-    'Průměr je z otázek o pohodě a fotbalu; náročnost týdne se do něj nepočítá. ' +
-    'Pod 4 = náročný týden, 4–6 = slabší. „(2×)" znamená, že hráč období vyplnil víckrát — bere se poslední.';
+    'Klikni na hráče → jeho karta. Změna = jak je na tom proti svému normálu (posledních až 6 týdnů); šedá šipka = vysvětlitelné (těžší týden nebo posun celého týmu), červená = nevysvětlený pokles. ' +
+    'Průměr je z otázek o pohodě a fotbalu; náročnost se do něj nepočítá. Pod 4 = náročný týden, 4–6 = slabší.';
 
-  /* --- Graf --- */
   graf(tym);
-
-  /* --- Vzkazy a kvalita --- */
   vzkazy(tym);
   kvalita(tym, obdobi);
-}
-
-function chibiHtml(chybi){
-  if (!chybi.length) return '<span class="chip ok">Kompletní</span>';
-  return chybi.map(p => '<span class="chip">' + esc(p.prijmeni) + ' ' + esc(p.jmeno) + '</span>').join('');
+  filtrSync();
 }
 
 /* ===== Sparkline — posledních 6 týdnů jednoho hráče ===== */
@@ -610,6 +852,463 @@ function kvalita(tym, obdobi){
     '<span class="chip">' + esc(x.r.prijmeni) + ' ' + esc(x.r.jmeno) + ' — ' + esc(x.duvody.join(', ')) + '</span>'
   ).join('') + '</div>';
 }
+
+
+/* =====================================================================
+   KARTA HRÁČE / TÝMU  (U2 + U4 + U5)
+   ===================================================================== */
+let K = null;
+const SCORED = () => ITEMS.filter(i => i.scored !== false);
+function allX(){ if (!ALLW.length) return [wNow()]; return wRange(wAdd(ALLW[0], -12), ALLW[ALLW.length-1]); }
+function mesice(){ const s = []; allX().forEach(w => { const m = wMonth(w); if (s.indexOf(m) < 0) s.push(m); }); return s; }
+function rawFromWell(i, v){ return i.dir === 'neg' ? 11 - v : v; }
+function cellCls(i, v){ if (v === null) return ''; const w = well(i, v); return w <= 2 ? 'c-crit' : (w <= 4 ? 'c-warn' : (w >= 9 ? 'c-top' : '')); }
+function arrowDelta(d, thr){ if (d === null || Math.abs(d) < thr) return '<span class="slabe">=</span>'; return d > 0 ? '<span class="zm z-up">▲</span>' : '<span class="zm z-down">▼</span>'; }
+function tagyZ(r){ return String(r.tagy || '').split(';').map(t => t.trim()).filter(Boolean).map(t => t.indexOf('Něco jiného') === 0 ? 'Něco jiného' : t); }
+
+function obdobiK(){
+  let weeks = [], label = '';
+  if (K.typ === 'mesic') { weeks = mWeeks(K.val); label = obdobiLabel(K.val); }
+  else if (K.typ === 'tyden') { weeks = [wNorm(K.val)]; label = obdobiLabel(K.val) + ' (' + wDates(K.val) + ')'; }
+  else if (K.typ === 'sezona') { weeks = ALLW.slice(); label = 'celá sezona'; }
+  else { if (wCmp(K.od, K.do) > 0) { const t = K.od; K.od = K.do; K.do = t; } weeks = wRange(K.od, K.do); label = wShort(K.od) + '–' + wShort(K.do) + ' (' + weeks.length + ' týd.)'; }
+  let cw = null, cl = '';
+  if (K.cmp === 'pred' && weeks.length && K.typ !== 'sezona') {
+    if (K.typ === 'mesic') { const pm = mPrev(K.val); cw = mWeeks(pm); cl = obdobiLabel(pm); }
+    else { const n = weeks.length; cw = wRange(wAdd(weeks[0], -n), wAdd(weeks[0], -1)); cl = n === 1 ? obdobiLabel(cw[0]) : (wShort(cw[0]) + '–' + wShort(cw[cw.length-1])); }
+  } else if (K.cmp === 'vlastni' && K.cod && K.cdo) { cw = wRange(wCmp(K.cod,K.cdo) <= 0 ? K.cod : K.cdo, wCmp(K.cod,K.cdo) <= 0 ? K.cdo : K.cod); cl = wShort(cw[0]) + '–' + wShort(cw[cw.length-1]); }
+  return { weeks, label, cw, cl };
+}
+
+function statHrace(id, weeks, tym){
+  const W = weeks.map(w => ({ w, st: stavTydne(id, w) }));
+  const rows = W.filter(x => x.st.k === 'vyplnil').map(x => x.st.r);
+  const sk = rows.map(skore).filter(x => x !== null);
+  const it = {};
+  ITEMS.forEach(i => { const raw = rows.map(r => num(r[i.id])).filter(x => x !== null); it[i.id] = { raw: mean(raw), well: raw.length ? mean(raw.map(v => well(i, v))) : null, n: raw.length }; });
+  const tags = {}; rows.forEach(r => tagyZ(r).forEach(t => tags[t] = (tags[t] || 0) + 1));
+  const closed = W.filter(x => wCmp(x.w, wNow()) < 0);
+  return {
+    W, rows, avg: mean(sk), it, tags,
+    vypl: rows.length,
+    oml: W.filter(x => x.st.k === 'omluven'),
+    neoml: closed.filter(x => x.st.k === 'neomluven'),
+    red: W.filter(x => x.st.k === 'vyplnil' && stav(x.st.r).c === 'b-crit'),
+    texty: textyHrace(id, weeks)
+  };
+}
+function textyHrace(id, weeks){
+  const ms = []; weeks.forEach(w => { const m = wMonth(w); if (ms.indexOf(m) < 0) ms.push(m); });
+  const set = new Set(weeks.map(wNorm));
+  return ROWS.filter(r => String(r.facr_id) === String(id) && (
+      (r.typ === 'tyden' && set.has(wNorm(r.obdobi))) || (r.typ === 'mesic' && ms.indexOf(mNorm(r.obdobi)) >= 0)))
+    .map(r => { const t = []; if (String(r.coachMsg||'').trim()) t.push(['Vzkaz trenérům', r.coachMsg]);
+      REFLEXE.forEach(([k, q]) => { if (String(r[k]||'').trim()) t.push([q, r[k]]); });
+      const tg = String(r.tagy||'').match(/Něco jiného — (.+)/); if (tg) t.push(['Něco jiného (štítek)', tg[1]]);
+      return t.length ? { r, t } : null; })
+    .filter(Boolean).sort((a, b) => String(b.r.timestamp).localeCompare(String(a.r.timestamp)));
+}
+
+/* ---------- „Na co nezapomenout" — fakta z dat, žádné rady ---------- */
+function hlHrace(id, P, C, tym){
+  const H = [], S = statHrace(id, P.weeks, tym), cs = C ? statHrace(id, C, tym) : null;
+  const vypW = S.W.filter(x => x.st.k === 'vyplnil');
+  SCORED().forEach(i => {
+    const hits = vypW.filter(x => num(x.st.r[i.id]) !== null && well(i, num(x.st.r[i.id])) <= 2).map(x => num(x.st.r[i.id]) + ' v ' + wShort(x.w));
+    if (hits.length) H.push(['crit', '<b>' + esc(i.lab) + '</b> v extrému: ' + hits.join(', ') + (i.dir === 'neg' ? ' (10 = nejhorší)' : ' (1 = nejhorší)')]);
+  });
+  const baseRows = TYDNY.map(wNorm).filter(w => wCmp(w, P.weeks[0]) < 0).slice(-6).map(w => rowOf(w, id)).filter(Boolean);
+  if (baseRows.length >= 3) SCORED().forEach(i => {
+    const b = median(baseRows.map(r => num(r[i.id])).filter(x => x !== null).map(v => well(i, v)));
+    if (b === null) return;
+    const vals = vypW.map(x => ({ w: x.w, v: num(x.st.r[i.id]) })).filter(x => x.v !== null);
+    const pod = vals.filter(x => well(i, x.v) <= b - 2), nad = vals.filter(x => well(i, x.v) >= b + 2);
+    if (pod.length >= 2) H.push(['warn', '<b>' + esc(i.lab) + '</b> ' + pod.length + '× horší než jeho normál (obvykle ' + f1(rawFromWell(i, b)) + ', teď ' + pod.map(x => x.v + ' v ' + wShort(x.w)).join(', ') + ')']);
+    if (nad.length >= 2) H.push(['good', '<b>' + esc(i.lab) + '</b> ' + nad.length + '× lepší než jeho normál (obvykle ' + f1(rawFromWell(i, b)) + ')']);
+  });
+  const seq = vypW.map(x => ({ w: x.w, s: skore(x.st.r) })).filter(x => x.s !== null);
+  for (let k = 2; k < seq.length; k++) { const a = seq[k-2], b = seq[k-1], c = seq[k];
+    if (a.s > b.s && b.s > c.s && a.s - c.s >= 1.5) { H.push(['warn', 'Průměr klesá 3 vyplnění po sobě: ' + f1(a.s) + ' → ' + f1(b.s) + ' → ' + f1(c.s) + ' (' + wShort(a.w) + '–' + wShort(c.w) + ')']); break; } }
+  if (seq.length) { const z = zmena(id, seq[seq.length-1].w, tym); if (z && z.cls === 'z-down') H.push(['crit', 'Poslední vyplněný týden (' + wShort(seq[seq.length-1].w) + '): ' + esc(z.txt)]); }
+  if (S.red.length >= 2) H.push(['warn', 'V červené zóně ' + S.red.length + '× (' + S.red.map(x => wShort(x.w)).join(', ') + ')']);
+  if (S.neoml.length) H.push([S.neoml.length >= 2 ? 'crit' : 'warn', 'Nevyplnil bez omluvy ' + S.neoml.length + '× (' + S.neoml.map(x => wShort(x.w)).join(', ') + ')']);
+  const sez = sezonaHrace(id, tym); if (sez.neoml >= 3) H.push(['crit', 'Za sezonu už <b>' + sez.neoml + '× bez omluvy</b>']);
+  const om = {}; S.oml.forEach(x => { const k = x.st.a.id; (om[k] = om[k] || { a: x.st.a, w: [] }).w.push(x.w); });
+  Object.keys(om).forEach(k => { const o = om[k]; H.push(['info', 'Omluven: <b>' + esc(o.a.duvod) + '</b> (' + o.w.map(wShort).join(', ') + ')' + (o.a.poznamka ? ' — „' + esc(o.a.poznamka) + '"' : '')]); });
+  Object.keys(S.tags).filter(t => S.tags[t] >= 2).forEach(t => H.push(['info', 'Štítek „' + esc(t) + '" ' + S.tags[t] + '×']));
+  if (S.it.offload.raw !== null && S.it.offload.raw >= 7) H.push(['warn', 'Vysoká zátěž mimo fotbal (průměr ' + f1(S.it.offload.raw) + ')']);
+  if (S.it.load.raw !== null && S.it.load.raw >= 8) H.push(['info', 'Hlásí vysokou náročnost týdnů (průměr ' + f1(S.it.load.raw) + ')']);
+  const kv = S.rows.filter(r => String(r.kvalita) === 'jednotvárné' || (num(r.sekundy) !== null && num(r.sekundy) < 20)).length;
+  if (kv >= 2) H.push(['info', 'Podezřelé vyplnění ' + kv + '× (moc rychle nebo všude stejné číslo)']);
+  if (cs && S.avg !== null && cs.avg !== null) { const d = S.avg - cs.avg;
+    if (d <= -1) H.push(['warn', 'Průměr ' + f1(S.avg) + ' proti ' + f1(cs.avg) + ' ve srovnávacím období']);
+    if (d >= 1) H.push(['good', 'Průměr ' + f1(S.avg) + ' proti ' + f1(cs.avg) + ' ve srovnávacím období']); }
+  if (S.texty.length) H.push(['info', 'Napsal ' + S.texty.length + '× text (vzkaz / ohlédnutí) — je dole na kartě']);
+  return H;
+}
+function hlTymu(P, C, tym){
+  const H = [], hr = aktivniSoupiska(tym);
+  const st = hr.map(p => ({ p, s: statHrace(String(p.facr_id), P.weeks, tym), c: C ? statHrace(String(p.facr_id), C, tym) : null }));
+  const T = statTymu(P.weeks, tym), TC = C ? statTymu(C, tym) : null;
+  if (TC && T.avg !== null && TC.avg !== null) { const d = T.avg - TC.avg;
+    if (d <= -0.7) H.push(['warn', 'Průměr týmu ' + f1(T.avg) + ' proti ' + f1(TC.avg) + ' ve srovnávacím období']);
+    if (d >= 0.7) H.push(['good', 'Průměr týmu ' + f1(T.avg) + ' proti ' + f1(TC.avg) + ' ve srovnávacím období']);
+    SCORED().forEach(i => { const a = T.it[i.id], b = TC.it[i.id]; if (a.well === null || b.well === null) return; const dd = a.well - b.well;
+      if (dd <= -1) H.push(['warn', 'Kolektivně horší: <b>' + esc(i.lab) + '</b> (' + f1(b.raw) + ' → ' + f1(a.raw) + ')']);
+      if (dd >= 1) H.push(['good', 'Kolektivně lepší: <b>' + esc(i.lab) + '</b> (' + f1(b.raw) + ' → ' + f1(a.raw) + ')']); }); }
+  const neo = st.filter(x => x.s.neoml.length).sort((a, b) => b.s.neoml.length - a.s.neoml.length);
+  if (neo.length) H.push([neo.some(x => x.s.neoml.length >= 2) ? 'crit' : 'warn', 'Bez omluvy: ' + neo.map(x => esc(jmeno(x.p)) + ' ' + x.s.neoml.length + '×').join(', ')]);
+  const sezL = hr.map(p => ({ p, n: sezonaHrace(String(p.facr_id), tym).neoml })).filter(x => x.n >= 3);
+  if (sezL.length) H.push(['crit', 'Za sezonu 3× a víc bez omluvy: ' + sezL.map(x => esc(jmeno(x.p)) + ' ' + x.n + '×').join(', ')]);
+  const red = st.filter(x => x.s.red.length >= 2);
+  if (red.length) H.push(['warn', 'Opakovaně v červené zóně: ' + red.map(x => esc(jmeno(x.p)) + ' ' + x.s.red.length + '×').join(', ')]);
+  const lastW = P.weeks.filter(w => IDX[w]).pop();
+  if (lastW) { const nev = hr.filter(p => { const z = zmena(String(p.facr_id), lastW, tym); return z && z.cls === 'z-down'; });
+    if (nev.length) H.push(['crit', 'Nevysvětlený pokles v ' + wShort(lastW) + ': ' + nev.map(p => esc(jmeno(p))).join(', ')]); }
+  const drop = st.filter(x => x.c && x.s.avg !== null && x.c.avg !== null && x.s.avg - x.c.avg <= -1.5);
+  if (drop.length) H.push(['warn', 'Nejvíc spadli proti srovnání: ' + drop.map(x => esc(jmeno(x.p)) + ' (' + f1(x.c.avg) + ' → ' + f1(x.s.avg) + ')').join(', ')]);
+  const top = Object.keys(T.tags).sort((a, b) => T.tags[b] - T.tags[a]).slice(0, 3);
+  if (top.length) H.push(['info', 'Nejčastější štítky: ' + top.map(t => '„' + esc(t) + '" ' + T.tags[t] + '×').join(', ')]);
+  if (T.fill !== null) H.push([T.fill < 70 ? 'warn' : 'info', 'Vyplněnost ' + Math.round(T.fill) + ' % dostupných hráčů' + (T.fill < 70 ? ' — čísla ber jen jako vzorek' : '')]);
+  const tx = st.reduce((n, x) => n + x.s.texty.length, 0);
+  if (tx) H.push(['info', 'Kluci napsali ' + tx + '× text (vzkazy / ohlédnutí) — jsou dole na kartě']);
+  return H;
+}
+function statTymu(weeks, tym){
+  const hr = aktivniSoupiska(tym), set = new Set(hr.map(p => String(p.facr_id)));
+  const rows = []; let dost = 0, vypl = 0;
+  weeks.forEach(w => { hr.forEach(p => { const s = stavTydne(String(p.facr_id), w); if (s.k !== 'omluven' && s.k !== 'budouci') dost++; if (s.k === 'vyplnil') { vypl++; rows.push(s.r); } }); });
+  const it = {};
+  ITEMS.forEach(i => { const raw = rows.map(r => num(r[i.id])).filter(x => x !== null); it[i.id] = { raw: mean(raw), well: raw.length ? mean(raw.map(v => well(i, v))) : null }; });
+  const tags = {}; rows.forEach(r => tagyZ(r).forEach(t => tags[t] = (tags[t] || 0) + 1));
+  return { rows, avg: mean(rows.map(skore).filter(x => x !== null)), it, tags, fill: dost ? vypl / dost * 100 : null, set };
+}
+function hlHtml(H){
+  if (!H.length) return '<p class="prazdno">Nic, co by z dat vyskakovalo.</p>';
+  const ord = { crit: 0, warn: 1, info: 2, good: 3 };
+  return '<ul class="hl">' + H.slice().sort((a, b) => ord[a[0]] - ord[b[0]]).map(h => '<li class="hl-' + h[0] + '">' + h[1] + '</li>').join('') + '</ul>';
+}
+
+/* ---------- graf v kartě ---------- */
+function kGraf(weeks, lines, bars, marks, nazev){
+  const W = 720, H = 220, L = 30, R = 10, T = 12, B = 28, n = weeks.length;
+  const xs = i => L + (W - L - R) * (n === 1 ? 0.5 : i / (n - 1));
+  const ys = v => T + (H - T - B) * (1 - (v - 1) / 9);
+  const bw = Math.max(6, Math.min(26, (W - L - R) / Math.max(n, 1) * 0.45));
+  let g = '<title>' + esc(nazev) + '</title>';
+  [2,4,6,8,10].forEach(v => { g += '<line class="gridline" x1="' + L + '" y1="' + ys(v) + '" x2="' + (W-R) + '" y2="' + ys(v) + '"/><text class="axis-txt" x="' + (L-7) + '" y="' + (ys(v)+4) + '" text-anchor="end">' + v + '</text>'; });
+  if (bars) bars.forEach((v, i) => { if (v === null) return; g += '<rect class="kbar" x="' + (xs(i)-bw/2) + '" y="' + ys(v) + '" width="' + bw + '" height="' + (ys(1)-ys(v)) + '" rx="3"><title>' + esc(obdobiLabel(weeks[i])) + ': náročnost ' + f1(v) + '</title></rect>'; });
+  const krok = Math.ceil(n / 12);
+  weeks.forEach((w, i) => { if (i % krok === 0 || i === n - 1) g += '<text class="axis-txt" x="' + xs(i) + '" y="' + (H - B + 17) + '" text-anchor="middle">' + esc(wShort(w)) + '</text>'; });
+  lines.forEach(l => {
+    let d = '', up = true;
+    l.vals.forEach((v, i) => { if (v === null) { up = true; return; } d += (up ? 'M' : 'L') + xs(i).toFixed(1) + ' ' + ys(v).toFixed(1) + ' '; up = false; });
+    if (d) g += '<path class="' + l.cls + '" d="' + d.trim() + '"/>';
+    if (l.dots) l.vals.forEach((v, i) => { if (v !== null) g += '<circle class="pt" cx="' + xs(i) + '" cy="' + ys(v) + '" r="4"><title>' + esc(obdobiLabel(weeks[i])) + ': ' + f1(v) + '</title></circle>'; });
+  });
+  (marks || []).forEach(m => { if (!m) return; const i = m.i;
+    if (m.t === 'oml') g += '<g><circle class="mk-oml" cx="' + xs(i) + '" cy="' + ys(1.6) + '" r="7"/><text class="mk-txt" x="' + xs(i) + '" y="' + (ys(1.6)+4) + '" text-anchor="middle">' + esc(m.l) + '</text><title>' + esc(obdobiLabel(weeks[i])) + ': omluven — ' + esc(m.d) + '</title></g>';
+    else g += '<g><text class="mk-neo" x="' + xs(i) + '" y="' + (ys(1.6)+5) + '" text-anchor="middle">✕</text><title>' + esc(obdobiLabel(weeks[i])) + ': nevyplnil bez omluvy</title></g>'; });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">' + g + '</svg>';
+}
+
+/* ---------- ovládání karty ---------- */
+function kSel(id, opts, val){ return '<select id="' + id + '">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>'; }
+function wOpts(){ return allX().slice().reverse().map(w => [w, obdobiLabel(w) + ' · ' + wDates(w)]); }
+function kOvladani(){
+  const hr = aktivniSoupiska(K.tym);
+  let h = '<div class="controls kctl">';
+  h += '<div class="f"><label class="fl" for="kKdo">Kdo</label>' + kSel('kKdo', [['', 'Celý tým']].concat(hr.map(p => [String(p.facr_id), jmeno(p)])), K.mode === 'tym' ? '' : K.id) + '</div>';
+  h += '<div class="f"><label class="fl" for="kTyp">Období</label>' + kSel('kTyp', [['mesic','Měsíc'],['tyden','Týden'],['vlastni','Vlastní od–do'],['sezona','Celá sezona']], K.typ) + '</div>';
+  if (K.typ === 'mesic') h += '<div class="f"><label class="fl" for="kVal">Měsíc</label>' + kSel('kVal', mesice().slice().reverse().map(m => [m, obdobiLabel(m)]), K.val) + '</div>';
+  if (K.typ === 'tyden') h += '<div class="f"><label class="fl" for="kVal">Týden</label>' + kSel('kVal', wOpts(), K.val) + '</div>';
+  if (K.typ === 'vlastni') h += '<div class="f"><label class="fl" for="kOd">Od</label>' + kSel('kOd', wOpts(), K.od) + '</div><div class="f"><label class="fl" for="kDo">Do</label>' + kSel('kDo', wOpts(), K.do) + '</div>';
+  h += '<div class="f"><label class="fl" for="kCmp">Porovnat s</label>' + kSel('kCmp', [['pred','Předchozí stejně dlouhé období'],['vlastni','Vlastní období'],['zadne','Bez porovnání']], K.cmp) + '</div>';
+  if (K.cmp === 'vlastni') h += '<div class="f"><label class="fl" for="kCod">Srovnání od</label>' + kSel('kCod', wOpts(), K.cod) + '</div><div class="f"><label class="fl" for="kCdo">Srovnání do</label>' + kSel('kCdo', wOpts(), K.cdo) + '</div>';
+  return h + '</div>';
+}
+function kBind(){
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onchange = fn; };
+  on('kKdo', e => { const v = e.target.value; K.mode = v ? 'hrac' : 'tym'; K.id = v; renderKarta(); });
+  on('kTyp', e => { const t = e.target.value; const ref = obdobiK().weeks; K.typ = t;
+    if (t === 'mesic') K.val = wMonth(ref[ref.length-1] || wNow());
+    if (t === 'tyden') K.val = ref[ref.length-1] || wNow();
+    if (t === 'vlastni') { K.od = ref[0] || wNow(); K.do = ref[ref.length-1] || wNow(); }
+    renderKarta(); });
+  on('kVal', e => { K.val = e.target.value; renderKarta(); });
+  on('kOd', e => { K.od = e.target.value; renderKarta(); });
+  on('kDo', e => { K.do = e.target.value; renderKarta(); });
+  on('kCmp', e => { K.cmp = e.target.value; if (K.cmp === 'vlastni' && !K.cod) { const P = obdobiK().weeks; K.cod = wAdd(P[0] || wNow(), -P.length || -1); K.cdo = wAdd(P[0] || wNow(), -1); } renderKarta(); });
+  on('kCod', e => { K.cod = e.target.value; renderKarta(); });
+  on('kCdo', e => { K.cdo = e.target.value; renderKarta(); });
+}
+function openKarta(mode, id, opts){
+  const sel = wNorm(document.getElementById('fTyden').value) || wNow();
+  K = Object.assign({ mode, id: id ? String(id) : '', tym: document.getElementById('fTym').value, typ: 'mesic', val: wMonth(sel), od: sel, do: sel, cmp: 'pred', cod: '', cdo: '' }, opts || {});
+  document.getElementById('karta').hidden = false;
+  document.body.classList.add('noscroll');
+  renderKarta();
+  document.getElementById('karta').scrollTop = 0;
+}
+function closeKarta(){ document.getElementById('karta').hidden = true; document.body.classList.remove('noscroll'); K = null; }
+
+/* ---------- vykreslení karty ---------- */
+function kpiBox(lbl, val, note, cls){ return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><div class="lbl">' + lbl + '</div><div class="num">' + val + '</div><div class="note">' + note + '</div></div>'; }
+function textyHtml(list, sJmenem){
+  if (!list.length) return '<p class="prazdno">V tomhle období nic nenapsal' + (sJmenem ? 'i' : '') + '.</p>';
+  return list.map(x => '<div class="vzkaz"><div>' + (sJmenem ? '<span class="kdo">' + esc(x.r.prijmeni) + ' ' + esc(x.r.jmeno) + '</span>' : '') +
+    '<span class="kdy">' + esc(obdobiLabel(x.r.obdobi)) + ' · ' + esc(String(x.r.timestamp).slice(0, 10)) + '</span></div>' +
+    x.t.map(([q, t]) => '<div class="otazka">' + esc(q) + '</div><div class="co">' + esc(t) + '</div>').join('') + '</div>').join('');
+}
+function renderKarta(){
+  if (!K) return;
+  const P = obdobiK(), C = P.cw, tym = K.tym, box = document.getElementById('kartaBody');
+  if (!P.weeks.length) { box.innerHTML = kOvladani() + '<p class="prazdno">Období je prázdné.</p>'; kBind(); return; }
+  const gW = P.weeks.length >= 4 ? P.weeks : wRange(wAdd(P.weeks[P.weeks.length-1], -7), P.weeks[P.weeks.length-1]);
+  const inP = new Set(P.weeks);
+  let h = '';
+  if (K.mode === 'hrac') {
+    const p = ROSTER.find(x => String(x.facr_id) === K.id) || { prijmeni: '?', jmeno: '' };
+    const S = statHrace(K.id, P.weeks, tym), CS = C ? statHrace(K.id, C, tym) : null, sez = sezonaHrace(K.id, tym);
+    const duv = Object.keys(sez.duvody).map(d => d + ' ' + sez.duvody[d]).join(', ');
+    h += '<div class="khead"><div><div class="kname">' + esc(jmeno(p)) + '</div><div class="kmeta">' + esc([p.kategorie, p.pozice].filter(Boolean).join(' · ')) +
+      ' · Sezona: vyplnil ' + sez.vypl + '× · omluven ' + sez.oml + '×' + (duv ? ' (' + esc(duv) + ')' : '') + ' · <span class="' + (sez.neoml ? 'tcrit' : '') + '">bez omluvy ' + sez.neoml + '×</span></div></div>' +
+      '<button class="btn" type="button" data-omluva="' + esc(K.id) + '">Zapsat omluvu</button></div>';
+    h += kOvladani();
+    const d = (CS && S.avg !== null && CS.avg !== null) ? S.avg - CS.avg : null;
+    const closedN = P.weeks.filter(w => wCmp(w, wNow()) < 0).length;
+    h += '<div class="kpis">' +
+      kpiBox('Průměr · ' + esc(P.label), f1(S.avg) + ' ' + arrowDelta(d, 0.5), C ? ('srovnání ' + esc(P.cl) + ': ' + f1(CS.avg)) : 'bez srovnání') +
+      kpiBox('Náročnost týdnů', f1(S.it.load.raw), 'průměr, 10 = vyčerpávající') +
+      kpiBox('Zátěž mimo fotbal', f1(S.it.offload.raw), 'průměr, 10 = hodně') +
+      kpiBox('Vyplnil', S.vypl + '/' + P.weeks.length, S.oml.length ? ('omluven ' + S.oml.length + '×') : 'týdnů v období') +
+      kpiBox('Bez omluvy', String(S.neoml.length), closedN < P.weeks.length ? 'běžící týden se nepočítá' : 'týdnů v období', S.neoml.length ? 'alarm' : '') + '</div>';
+    h += '<div class="card"><h2>Na co nezapomenout</h2><p class="sub">Vytaženo z dat — co si s ním probereš, je na tobě.</p>' + hlHtml(hlHrace(K.id, P, C, tym)) + '</div>';
+    const lines = [
+      { cls: 'kline2', vals: gW.map(w => teamAvg(w, tym)) },
+      { cls: 'line', dots: true, vals: gW.map(w => { const r = rowOf(w, K.id); return r ? skore(r) : null; }) }];
+    const bars = gW.map(w => { const r = rowOf(w, K.id); return r ? num(r.load) : null; });
+    const marks = gW.map((w, i) => { const s = stavTydne(K.id, w); if (s.k === 'omluven') return { i, t: 'oml', l: String(s.a.duvod || '?').charAt(0), d: s.a.duvod }; if (s.k === 'neomluven' && wCmp(w, wNow()) < 0) return { i, t: 'neo' }; return null; });
+    h += '<div class="card"><h2>Průběh</h2><p class="sub">' + (gW.length > P.weeks.length ? 'Posledních 8 týdnů do konce období. ' : '') +
+      '<span class="lg lg-p"></span> jeho průměr · <span class="lg lg-t"></span> průměr týmu · <span class="lg lg-b"></span> náročnost týdne · Z/N/Š/D/J = omluven (důvod) · ✕ = bez omluvy</p><div class="chart">' +
+      kGraf(gW, lines, bars, marks, 'Průměr hráče po týdnech') + '</div></div>';
+    // tabulka po týdnech
+    let t = '<div class="card"><h2>Odpovědi po týdnech</h2><p class="sub">Čísla jsou přesně, jak odpověděl (1–10). Barva: <span class="c-crit pad">extrém špatně</span> <span class="c-warn pad">slabé</span> <span class="c-top pad">výborné</span>. Δ = změna proti srovnání.</p><div class="tbl-wrap"><table class="ktab"><thead><tr><th>Položka</th>';
+    P.weeks.forEach(w => t += '<th class="num" title="' + esc(wDates(w)) + '">' + esc(wShort(w)) + '</th>');
+    t += '<th class="num">Období</th>' + (C ? '<th class="num">Srovnání</th><th>Δ</th>' : '') + '</tr></thead><tbody>';
+    t += '<tr><td class="who">Stav</td>' + P.weeks.map(w => { const s = stavTydne(K.id, w);
+      if (s.k === 'vyplnil') { const b = stav(s.r); return '<td class="num"><span class="dotst ' + b.c + '" title="' + esc(b.t) + '"></span></td>'; }
+      if (s.k === 'omluven') return '<td class="num"><span class="omc" title="' + esc(s.a.duvod) + '">' + esc(String(s.a.duvod).slice(0, 3)) + '</span></td>';
+      if (s.k === 'neomluven') return '<td class="num"><button type="button" class="neoc" data-omluva="' + esc(K.id) + '" data-wk="' + esc(w) + '" title="Nevyplnil bez omluvy — klikni a zapiš omluvu">✕</button></td>';
+      return '<td class="num slabe">·</td>'; }).join('') + '<td></td>' + (C ? '<td></td><td></td>' : '') + '</tr>';
+    t += '<tr><td class="who">Průměr</td>' + P.weeks.map(w => { const r = rowOf(w, K.id); return '<td class="num"><b>' + (r ? f1(skore(r)) : '') + '</b></td>'; }).join('') +
+      '<td class="num"><b>' + f1(S.avg) + '</b></td>' + (C ? '<td class="num">' + f1(CS.avg) + '</td><td>' + arrowDelta(d, 0.5) + '</td>' : '') + '</tr>';
+    ITEMS.forEach(i => {
+      if (!S.it[i.id].n && !(CS && CS.it[i.id].n)) return;
+      const dd = (CS && S.it[i.id].well !== null && CS.it[i.id].well !== null) ? S.it[i.id].well - CS.it[i.id].well : null;
+      t += '<tr><td>' + esc(i.lab) + (i.scored === false ? ' <span class="slabe">(nepočítá se)</span>' : '') + '</td>' + P.weeks.map(w => { const r = rowOf(w, K.id); const v = r ? num(r[i.id]) : null;
+        return '<td class="num"><span class="' + (i.scored === false ? '' : cellCls(i, v)) + '">' + (v === null ? '' : v) + '</span></td>'; }).join('') +
+        '<td class="num">' + f1(S.it[i.id].raw) + '</td>' + (C ? '<td class="num">' + f1(CS.it[i.id].raw) + '</td><td>' + (i.scored === false ? '' : arrowDelta(dd, 1)) + '</td>' : '') + '</tr>';
+    });
+    t += '<tr><td>Štítky</td>' + P.weeks.map(w => { const r = rowOf(w, K.id); const tg = r ? tagyZ(r) : []; return '<td class="tg">' + (tg.length ? tg.map(esc).join('<br>') : '') + '</td>'; }).join('') + '<td></td>' + (C ? '<td></td><td></td>' : '') + '</tr>';
+    t += '</tbody></table></div></div>';
+    h += t;
+    h += '<div class="card"><h2>Co napsal</h2><p class="sub">Vzkazy trenérům a ohlédnutí za ' + esc(P.label) + '.</p>' + textyHtml(S.texty, false) + '</div>';
+  } else {
+    const T = statTymu(P.weeks, tym), TC = C ? statTymu(C, tym) : null, hr = aktivniSoupiska(tym);
+    h += '<div class="khead"><div><div class="kname">Tým ' + esc(tym || '') + '</div><div class="kmeta">' + hr.length + ' hráčů na soupisce</div></div></div>';
+    h += kOvladani();
+    const d = (TC && T.avg !== null && TC.avg !== null) ? T.avg - TC.avg : null;
+    const neoAll = hr.reduce((n, p) => n + statHrace(String(p.facr_id), P.weeks, tym).neoml.length, 0);
+    const redAll = hr.reduce((n, p) => n + statHrace(String(p.facr_id), P.weeks, tym).red.length, 0);
+    h += '<div class="kpis">' +
+      kpiBox('Průměr týmu · ' + esc(P.label), f1(T.avg) + ' ' + arrowDelta(d, 0.5), C ? ('srovnání ' + esc(P.cl) + ': ' + f1(TC.avg)) : 'bez srovnání') +
+      kpiBox('Náročnost týdnů', f1(T.it.load.raw), 'průměr, 10 = vyčerpávající') +
+      kpiBox('Vyplněnost', T.fill === null ? '–' : Math.round(T.fill) + ' %', 'z dostupných (bez omluvených)') +
+      kpiBox('Bez omluvy', String(neoAll), 'hráčo-týdnů v období', neoAll ? 'alarm' : '') +
+      kpiBox('Červená zóna', String(redAll), 'hráčo-týdnů v období', redAll ? 'alarm' : '') + '</div>';
+    h += '<div class="card"><h2>Na co nezapomenout</h2><p class="sub">Vytaženo z dat — co z toho vezmeš do kabiny, je na tobě.</p>' + hlHtml(hlTymu(P, C, tym)) + '</div>';
+    const lines = [{ cls: 'line', dots: true, vals: gW.map(w => teamAvg(w, tym)) }];
+    const bars = gW.map(w => { const m = IDX[w] || {}; return mean(Object.keys(m).map(k => m[k]).filter(r => !tym || r.kategorie === tym).map(r => num(r.load)).filter(x => x !== null)); });
+    h += '<div class="card"><h2>Průběh</h2><p class="sub"><span class="lg lg-p"></span> průměr týmu · <span class="lg lg-b"></span> průměrná náročnost týdne</p><div class="chart">' + kGraf(gW, lines, bars, [], 'Průměr týmu po týdnech') + '</div></div>';
+    let t = '<div class="card"><h2>Položky po týdnech</h2><p class="sub">Průměr týmu v jednotlivých otázkách (1–10, jak odpovídali). Δ = změna proti srovnání.</p><div class="tbl-wrap"><table class="ktab"><thead><tr><th>Položka</th>';
+    P.weeks.forEach(w => t += '<th class="num" title="' + esc(wDates(w)) + '">' + esc(wShort(w)) + '</th>');
+    t += '<th class="num">Období</th>' + (C ? '<th class="num">Srovnání</th><th>Δ</th>' : '') + '</tr></thead><tbody>';
+    const wT = P.weeks.map(w => statTymu([w], tym));
+    t += '<tr><td class="who">Průměr</td>' + wT.map(x => '<td class="num"><b>' + f1(x.avg) + '</b></td>').join('') + '<td class="num"><b>' + f1(T.avg) + '</b></td>' + (C ? '<td class="num">' + f1(TC.avg) + '</td><td>' + arrowDelta(d, 0.5) + '</td>' : '') + '</tr>';
+    t += '<tr><td>Vyplněnost</td>' + wT.map(x => '<td class="num slabe">' + (x.fill === null ? '' : Math.round(x.fill) + '%') + '</td>').join('') + '<td class="num">' + (T.fill === null ? '–' : Math.round(T.fill) + '%') + '</td>' + (C ? '<td class="num">' + (TC.fill === null ? '–' : Math.round(TC.fill) + '%') + '</td><td></td>' : '') + '</tr>';
+    ITEMS.forEach(i => { if (T.it[i.id].raw === null && !(TC && TC.it[i.id].raw !== null)) return;
+      const dd = (TC && T.it[i.id].well !== null && TC.it[i.id].well !== null) ? T.it[i.id].well - TC.it[i.id].well : null;
+      t += '<tr><td>' + esc(i.lab) + '</td>' + wT.map(x => '<td class="num"><span class="' + (i.scored === false ? '' : cellCls(i, x.it[i.id].raw === null ? null : Math.round(x.it[i.id].raw))) + '">' + f1(x.it[i.id].raw).replace('–', '') + '</span></td>').join('') +
+        '<td class="num">' + f1(T.it[i.id].raw) + '</td>' + (C ? '<td class="num">' + f1(TC.it[i.id].raw) + '</td><td>' + (i.scored === false ? '' : arrowDelta(dd, 1)) + '</td>' : '') + '</tr>'; });
+    t += '</tbody></table></div></div>';
+    h += t;
+    const pr = hr.map(p => { const id = String(p.facr_id); const s = statHrace(id, P.weeks, tym), c = C ? statHrace(id, C, tym) : null; return { p, id, s, c, d: (c && s.avg !== null && c.avg !== null) ? s.avg - c.avg : null }; })
+      .sort((a, b) => (a.d === null ? 99 : a.d) - (b.d === null ? 99 : b.d) || (a.s.avg === null ? 99 : a.s.avg) - (b.s.avg === null ? 99 : b.s.avg));
+    h += '<div class="card"><h2>Hráči v období</h2><p class="sub">Seřazeno od největšího poklesu. Klik → karta hráče za stejné období.</p><div class="tbl-wrap"><table><thead><tr><th>Hráč</th><th class="num">Průměr</th>' + (C ? '<th class="num">Srovnání</th><th>Δ</th>' : '') + '<th class="num">Vyplnil</th><th class="num">Omluven</th><th class="num">Bez omluvy</th><th class="num">Červená</th></tr></thead><tbody>' +
+      pr.map(x => '<tr class="klik" data-karta="' + esc(x.id) + '"><td class="who">' + esc(jmeno(x.p)) + '</td><td class="num"><b>' + f1(x.s.avg) + '</b></td>' + (C ? '<td class="num">' + f1(x.c.avg) + '</td><td>' + arrowDelta(x.d, 0.5) + '</td>' : '') +
+        '<td class="num">' + x.s.vypl + '/' + P.weeks.length + '</td><td class="num">' + (x.s.oml.length || '') + '</td><td class="num ' + (x.s.neoml.length ? 'tcrit' : '') + '">' + (x.s.neoml.length || '') + '</td><td class="num">' + (x.s.red.length || '') + '</td></tr>').join('') + '</tbody></table></div></div>';
+    const vsechny = []; hr.forEach(p => statHrace(String(p.facr_id), P.weeks, tym).texty.forEach(x => vsechny.push(x)));
+    vsechny.sort((a, b) => String(b.r.timestamp).localeCompare(String(a.r.timestamp)));
+    h += '<div class="card"><h2>Co kluci napsali</h2><p class="sub">Vzkazy a ohlédnutí za ' + esc(P.label) + '.</p>' + textyHtml(vsechny, true) + '</div>';
+  }
+  box.innerHTML = h;
+  kBind();
+}
+
+/* =====================================================================
+   HLEDAT (U3)
+   ===================================================================== */
+const H_CO = () => [['skore', 'Celkový průměr (pohoda)']].concat(ITEMS.map(i => [i.id, i.lab])).concat([['neoml', 'Počet týdnů bez omluvy'], ['oml', 'Počet omluvených týdnů'], ['red', 'Počet týdnů v červené zóně'], ['vypl', 'Počet vyplněných týdnů']]);
+const H_POCTY = ['neoml', 'oml', 'red', 'vypl'];
+function filtrSync(){
+  const sel = document.getElementById('hObd'); if (!sel) return;
+  const prev = sel.value || 'tyden';
+  const opts = [['tyden', 'Vybraný týden nahoře']].concat(mesice().slice().reverse().map(m => ['M:' + m, obdobiLabel(m)])).concat([['vlastni', 'Vlastní od–do'], ['sezona', 'Celá sezona']]);
+  sel.innerHTML = opts.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+  sel.value = opts.some(o => o[0] === prev) ? prev : 'tyden';
+  ['hOd', 'hDo'].forEach(id => { const s = document.getElementById(id); const pv = s.value; s.innerHTML = wOpts().map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join(''); if (pv) s.value = pv; });
+  const co = document.getElementById('hCo');
+  if (!co.options.length) co.innerHTML = H_CO().map(o => '<option value="' + o[0] + '">' + esc(o[1]) + '</option>').join('');
+  filtrUI();
+}
+function filtrUI(){
+  const obd = document.getElementById('hObd').value, co = document.getElementById('hCo').value, jak = document.getElementById('hJak').value;
+  document.getElementById('hVlastni').hidden = obd !== 'vlastni';
+  const pocet = H_POCTY.indexOf(co) >= 0;
+  document.getElementById('hJakW').hidden = pocet;
+  document.getElementById('hNW').hidden = pocet || jak !== 'cnt';
+}
+function filtrObdobi(){
+  const obd = document.getElementById('hObd').value;
+  if (obd === 'tyden') { const w = wNorm(document.getElementById('fTyden').value) || wNow(); return { weeks: [w], k: { typ: 'tyden', val: w }, label: obdobiLabel(w) }; }
+  if (obd === 'sezona') return { weeks: ALLW.slice(), k: { typ: 'sezona' }, label: 'celá sezona' };
+  if (obd.indexOf('M:') === 0) { const m = obd.slice(2); return { weeks: mWeeks(m), k: { typ: 'mesic', val: m }, label: obdobiLabel(m) }; }
+  let a = document.getElementById('hOd').value, b = document.getElementById('hDo').value; if (wCmp(a, b) > 0) { const t = a; a = b; b = t; }
+  return { weeks: wRange(a, b), k: { typ: 'vlastni', od: a, do: b }, label: wShort(a) + '–' + wShort(b) };
+}
+function filtrHledej(){
+  const tym = document.getElementById('fTym').value, P = filtrObdobi();
+  const co = document.getElementById('hCo').value, jak = document.getElementById('hJak').value;
+  const op = document.getElementById('hOp').value, hv = num(document.getElementById('hVal').value), N = Math.max(1, num(document.getElementById('hN').value) || 1);
+  const razeni = document.getElementById('hSort').value;
+  const item = ITEMS.find(i => i.id === co);
+  const pocet = H_POCTY.indexOf(co) >= 0;
+  const splni = v => v !== null && (!op || hv === null || (op === '<=' ? v <= hv : v >= hv));
+  const out = aktivniSoupiska(tym).map(p => {
+    const id = String(p.facr_id), S = statHrace(id, P.weeks, tym);
+    const vals = S.W.filter(x => x.st.k === 'vyplnil').map(x => co === 'skore' ? skore(x.st.r) : num(x.st.r[co])).filter(x => x !== null);
+    let v = null, vTxt = '';
+    if (pocet) { v = co === 'neoml' ? S.neoml.length : co === 'oml' ? S.oml.length : co === 'red' ? S.red.length : S.vypl; vTxt = v + '×'; }
+    else if (jak === 'cnt') { if (!op || hv === null) v = null; else { v = vals.filter(splni).length; vTxt = v + '× z ' + vals.length; } }
+    else if (jak === 'min') { if (vals.length) { const neg = item && item.dir === 'neg'; v = neg ? Math.max.apply(null, vals) : Math.min.apply(null, vals); vTxt = f1(v); } }
+    else { v = mean(vals); vTxt = f1(v); }
+    return { p, id, v, vTxt, n: S.vypl };
+  }).filter(x => {
+    if (!pocet && jak === 'cnt') return x.v !== null && x.v >= N;
+    if (op && hv !== null) return splni(x.v);
+    return true;
+  });
+  const horsiVys = pocet ? (co !== 'vypl') : (jak === 'cnt' ? true : (item && item.dir === 'neg'));
+  out.sort((a, b) => {
+    if (razeni === 'jmeno') return jmeno(a.p).localeCompare(jmeno(b.p), 'cs');
+    if (a.v === null && b.v === null) return 0; if (a.v === null) return 1; if (b.v === null) return -1;
+    const worst = horsiVys ? b.v - a.v : a.v - b.v;
+    return razeni === 'best' ? -worst : worst;
+  });
+  const el = document.getElementById('hOut');
+  if (!out.length) { el.innerHTML = '<p class="prazdno">Nikdo tomu neodpovídá (' + esc(P.label) + ').</p>'; return; }
+  const coL = (H_CO().find(o => o[0] === co) || ['', co])[1];
+  el.innerHTML = '<p class="sub" style="margin-top:12px">' + out.length + ' hráčů · ' + esc(coL) + ' · ' + esc(P.label) + '</p><div class="tbl-wrap"><table><thead><tr><th>Hráč</th><th class="num">Hodnota</th><th class="num">Vyplněno týdnů</th></tr></thead><tbody>' +
+    out.map(x => '<tr class="klik" data-karta="' + esc(x.id) + '" data-hk="1"><td class="who">' + esc(jmeno(x.p)) + '</td><td class="num"><b>' + (x.v === null ? '–' : esc(x.vTxt)) + '</b></td><td class="num slabe">' + x.n + '/' + P.weeks.length + '</td></tr>').join('') + '</tbody></table></div>';
+  LAST_HK = P.k;
+}
+let LAST_HK = null;
+
+/* =====================================================================
+   OMLUVY — trenérský zápis / úprava / zrušení (i zpětně)
+   ===================================================================== */
+const DUVODY = ['Zranění', 'Nemoc', 'Školní akce', 'Dovolená', 'Jiné'];
+let DLG = null;
+function openOmluva(facr, wk, edit){
+  const p = ROSTER.find(x => String(x.facr_id) === String(facr)) || { facr_id: facr, prijmeni: (edit && edit.prijmeni) || '?', jmeno: (edit && edit.jmeno) || '' };
+  const od = edit ? edit.od : wNorm(wk || document.getElementById('fTyden').value || wNow());
+  DLG = { p, id: edit ? edit.id : ('t' + facr + '-' + Date.now()), edit: !!edit, duvod: edit ? edit.duvod : '', od, do: edit ? (edit.do || '') : od };
+  if (DUVODY.indexOf(DLG.duvod) < 0 && DLG.duvod) DLG.duvod = 'Jiné';
+  document.getElementById('dlgT').textContent = (edit ? 'Upravit omluvu — ' : 'Zapsat omluvu — ') + jmeno(p);
+  document.getElementById('dlgS').textContent = edit ? ('Zapsal' + (edit.zapsal === 'hrac' ? ' hráč sám' : ' trenér') + ' · ' + String(edit.timestamp || '').slice(0, 16)) : 'Platí i zpětně — vyber týden, od kdy byl mimo.';
+  document.getElementById('dlgDuv').innerHTML = DUVODY.map(d => '<button type="button" class="chipb" aria-pressed="' + (d === DLG.duvod) + '" data-duv="' + d + '">' + d + '</button>').join('');
+  document.getElementById('dlgPoz').value = edit ? (edit.poznamka || '') : '';
+  const ext = wRange(wAdd(allX()[0], 0), wAdd(wNow(), 12)).reverse();
+  document.getElementById('dlgOd').innerHTML = ext.map(w => '<option value="' + w + '">' + esc(obdobiLabel(w) + ' · ' + wDates(w)) + '</option>').join('');
+  document.getElementById('dlgOd').value = DLG.od;
+  dlgDoOpts();
+  document.getElementById('dlgDel').hidden = !edit;
+  document.getElementById('dlgSave').disabled = !ABS_OK;
+  dlgMsg(ABS_OK ? '' : 'Omluvy zatím nejdou uložit — nejdřív je potřeba nasadit novou verzi Taping backendu.', !ABS_OK);
+  document.getElementById('dlg').hidden = false;
+}
+function dlgDoOpts(){
+  const od = document.getElementById('dlgOd').value, sel = document.getElementById('dlgDo');
+  const o = [[od, 'Jen tento týden']];
+  for (let k = 1; k <= 30; k++) { const w = wAdd(od, k); o.push([w, 'do ' + obdobiLabel(w) + ' (' + (k + 1) + ' týd.)']); }
+  o.push(['', 'Do odvolání (dlouhodobě)']);
+  sel.innerHTML = o.map(x => '<option value="' + x[0] + '">' + esc(x[1]) + '</option>').join('');
+  const want = (DLG && DLG.do !== undefined) ? DLG.do : od;
+  sel.value = (want === '' || o.some(x => x[0] === want)) && (want === '' || wCmp(want, od) >= 0) ? want : od;
+}
+function dlgMsg(t, err){ const m = document.getElementById('dlgMsg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); }
+function closeDlg(){ document.getElementById('dlg').hidden = true; DLG = null; }
+function dlgUloz(stavZ){
+  if (!DLG) return;
+  if (stavZ !== 'zruseno' && !DLG.duvod) { dlgMsg('Vyber důvod.', true); return; }
+  const rec = { action: 'absence', id: DLG.id, facr_id: String(DLG.p.facr_id), prijmeni: DLG.p.prijmeni || '', jmeno: DLG.p.jmeno || '', kategorie: DLG.p.kategorie || '',
+    od: document.getElementById('dlgOd').value, do: document.getElementById('dlgDo').value, duvod: DLG.duvod || 'Jiné',
+    poznamka: document.getElementById('dlgPoz').value.trim(), zapsal: 'trener', stav: stavZ || 'aktivni' };
+  if (rec.do && wCmp(rec.do, rec.od) < 0) rec.do = rec.od;
+  const lokal = Object.assign({ timestamp: new Date().toISOString().slice(0, 16).replace('T', ' ') }, rec);
+  ABS_RAW.push(lokal); buildIndex(); prekresli(); if (K) renderKarta();
+  closeDlg();
+  toast('Ukládám…');
+  fetch(TAPING_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) })
+    .then(() => overOmluvu(rec, 0)).catch(() => overOmluvu(rec, 0));
+}
+function overOmluvu(rec, pokus){
+  if (pokus > 6) { toast('Nepodařilo se ověřit uložení omluvy. Dej „Načíst znovu" a zkontroluj.', true); return; }
+  setTimeout(() => {
+    jsonp(TAPING_URL + '?action=omluvy&facr_id=' + encodeURIComponent(rec.facr_id), r => {
+      const rows = (r && r.ok && Array.isArray(r.rows)) ? r.rows.filter(a => a.id === rec.id) : [];
+      const last = rows[rows.length - 1];
+      if (last && String(last.stav) === rec.stav && last.duvod === rec.duvod && wNorm(last.od) === wNorm(rec.od) && (last.do ? wNorm(last.do) : '') === (rec.do ? wNorm(rec.do) : '')) {
+        toast(rec.stav === 'zruseno' ? 'Omluva zrušena ✓' : 'Omluva uložena ✓'); return; }
+      overOmluvu(rec, pokus + 1);
+    }, 15000);
+  }, pokus === 0 ? 1200 : 1800);
+}
+let TOAST_T = null;
+function toast(t, err){ const el = document.getElementById('toast'); el.textContent = t; el.className = 'toast on' + (err ? ' err' : ''); clearTimeout(TOAST_T); TOAST_T = setTimeout(() => el.className = 'toast', err ? 8000 : 3500); }
+
+/* ===== Kliky (delegace) ===== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-omluva],[data-edit],[data-karta],[data-duv],#kClose,#tymKarta,#dlgClose,#dlgSave,#dlgDel,#hGo');
+  if (!t) return;
+  if (t.dataset.omluva !== undefined) { e.stopPropagation(); openOmluva(t.dataset.omluva, t.dataset.wk || null); return; }
+  if (t.dataset.edit !== undefined) { const a = ABS.find(x => x.id === t.dataset.edit); if (a) openOmluva(a.facr_id, null, a); return; }
+  if (t.dataset.duv !== undefined) { if (DLG) DLG.duvod = t.dataset.duv; document.querySelectorAll('#dlgDuv .chipb').forEach(b => b.setAttribute('aria-pressed', b === t ? 'true' : 'false')); return; }
+  if (t.dataset.karta !== undefined) {
+    if (K && K.mode === 'tym') { const keep = { typ: K.typ, val: K.val, od: K.od, do: K.do, cmp: K.cmp, cod: K.cod, cdo: K.cdo }; K.mode = 'hrac'; K.id = t.dataset.karta; Object.assign(K, keep); renderKarta(); document.getElementById('karta').scrollTop = 0; return; }
+    openKarta('hrac', t.dataset.karta, t.dataset.hk && LAST_HK ? LAST_HK : null); return; }
+  if (t.id === 'kClose') { closeKarta(); return; }
+  if (t.id === 'tymKarta') { openKarta('tym', ''); return; }
+  if (t.id === 'dlgClose') { closeDlg(); return; }
+  if (t.id === 'dlgSave') { dlgUloz('aktivni'); return; }
+  if (t.id === 'dlgDel') { dlgUloz('zruseno'); return; }
+  if (t.id === 'hGo') { filtrHledej(); return; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!document.getElementById('dlg').hidden) closeDlg(); else if (K) closeKarta(); } });
+document.getElementById('dlgOd').addEventListener('change', () => { if (DLG) { const cur = document.getElementById('dlgDo').value; DLG.do = cur; } dlgDoOpts(); });
+document.getElementById('dlgDo').addEventListener('change', e => { if (DLG) DLG.do = e.target.value; });
+['hObd', 'hCo', 'hJak'].forEach(id => document.getElementById(id).addEventListener('change', filtrUI));
 
 /* ===== Brána ===== */
 function vstup(){
