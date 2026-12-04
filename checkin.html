@@ -179,6 +179,11 @@
   .fgrid{margin-top:4px}
   .fgrid .f{min-width:150px}
   .fgrid .f.n{min-width:80px;max-width:110px}
+  /* --- „i" vysvětlivky --- */
+  .ib{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--hair-strong);background:var(--surface);color:var(--muted);font:italic 700 10.5px/1 Georgia,serif;text-transform:none;letter-spacing:0;cursor:pointer;padding:0;margin-left:5px;vertical-align:middle;flex:none}
+  .ib:hover,.ib[aria-expanded="true"]{border-color:var(--brand);color:#fff;background:var(--brand)}
+  .ipop{position:fixed;z-index:95;width:max-content;max-width:min(320px,calc(100vw - 16px));background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-transform:none;letter-spacing:0;font-weight:400}
+  th small{display:block;font-family:"Barlow",sans-serif;text-transform:none;letter-spacing:0;font-size:10.5px;color:var(--faint);font-weight:500}
 </style>
 </head>
 <body>
@@ -226,11 +231,11 @@
     </div>
 
     <div class="kpis">
-      <div class="kpi"><div class="lbl">Vyplnilo</div><div class="num" id="kVypl">–</div><div class="note" id="kVyplNote"></div></div>
-      <div class="kpi" id="kNeomlBox"><div class="lbl">Neomluveno</div><div class="num" id="kNeoml">–</div><div class="note" id="kNeomlNote"></div></div>
-      <div class="kpi"><div class="lbl">Průměr týmu</div><div class="num" id="kPrum">–</div><div class="note" id="kPrumNote"></div></div>
-      <div class="kpi" id="kFlagBox"><div class="lbl">Náročný týden</div><div class="num" id="kFlag">–</div><div class="note">hráčů v červené zóně</div></div>
-      <div class="kpi"><div class="lbl">Zátěž týdne</div><div class="num" id="kLoad">–</div><div class="note">průměr, 1 lehký – 10 vyčerpávající</div></div>
+      <div class="kpi"><div class="lbl">Vyplnilo <button type="button" class="ib" aria-label="Vysvětlení" data-i="Kolik kluků ten týden odevzdalo check-in z těch, kdo byli k dispozici. Omluvení se nepočítají. Pod ~70 % ber čísla jen jako vzorek.">i</button></div><div class="num" id="kVypl">–</div><div class="note" id="kVyplNote"></div></div>
+      <div class="kpi" id="kNeomlBox"><div class="lbl">Neomluveno <button type="button" class="ib" aria-label="Vysvětlení" data-i="Kdo ten týden nevyplnil a ani se neomluvil — ani sám přes „Omluvit se“, ani ty přes „Zapsat omluvu“. Dokud týden běží, je to jen průběžný stav.">i</button></div><div class="num" id="kNeoml">–</div><div class="note" id="kNeomlNote"></div></div>
+      <div class="kpi"><div class="lbl">Průměr týmu <button type="button" class="ib" aria-label="Vysvětlení" data-i="Průměrná pohoda týmu z vyplněných check-inů, 1–10, vyšší = líp. Počítá se ze spánku, únavy, bolesti, stresu, tréninků, soustředěnosti, chuti do fotbalu a vztahů v týmu (u stresu, únavy a bolesti je škála otočená). Náročnost týdne a zátěž mimo fotbal se do průměru nepočítají.">i</button></div><div class="num" id="kPrum">–</div><div class="note" id="kPrumNote"></div></div>
+      <div class="kpi" id="kFlagBox"><div class="lbl">Náročný týden <button type="button" class="ib" aria-label="Vysvětlení" data-i="Kolik kluků je v červené zóně: průměr 4 a méně, nebo aspoň jedna odpověď v extrému (např. stres 9–10, chuť do fotbalu 1–2). Ideál je 0. Jména najdeš v tabulce.">i</button></div><div class="num" id="kFlag">–</div><div class="note">hráčů v červené zóně</div></div>
+      <div class="kpi"><div class="lbl">Zátěž týdne <button type="button" class="ib" aria-label="Vysvětlení" data-i="Jak fyzicky náročný týden klukům přišel — průměr jejich odpovědí. 1 = lehký, 10 = vyčerpávající. Je to jejich pocit, ne měření.">i</button></div><div class="num" id="kLoad">–</div><div class="note">průměr, 1 lehký – 10 vyčerpávající</div></div>
     </div>
 
     <details class="howto">
@@ -254,34 +259,34 @@
 
     <!-- NEOMLUVENO -->
     <div class="card">
-      <h2>Neomluveno</h2>
+      <h2>Neomluveno <button type="button" class="ib" aria-label="Vysvětlení" data-i="Kluci, kteří tento týden nevyplnili a neomluvili se. „N× za sezonu“ = kolikrát už za sezonu nevyplnil bez omluvy (počítají se jen uzavřené týdny, kdy tým check-in dělal). „Zapsat omluvu“ = omluvíš ho ty, i zpětně nebo dlouhodobě.">i</button></h2>
       <p class="sub" id="neomlSub"></p>
       <div class="chips" id="neomlChips"></div>
     </div>
 
     <!-- OMLUVENO -->
     <div class="card" id="omlCard" hidden>
-      <h2>Omluveno</h2>
+      <h2>Omluveno <button type="button" class="ib" aria-label="Vysvětlení" data-i="Omluvení kluci v tomto týdnu. Do čísel se nepočítají. Klik na jméno = upravit nebo zrušit omluvu. „omluvil se sám“ = přes tlačítko v check-inu, „zapsal trenér“ = přes přehled.">i</button></h2>
       <p class="sub">Nepočítají se do čísel. Klikni na jméno → upravit nebo zrušit omluvu.</p>
       <div class="chips" id="omlChips"></div>
     </div>
 
     <!-- TABULKA HRÁČŮ -->
     <div class="card">
-      <div class="cardhead"><div><h2>Hráči v tomhle týdnu</h2>
+      <div class="cardhead"><div><h2>Hráči v tomhle týdnu <button type="button" class="ib" aria-label="Vysvětlení" data-i="Kluci, kteří tento týden vyplnili, seřazení od nejhoršího průměru; neomluvení na konci. Klik na řádek otevře kartu hráče.">i</button></h2>
       <p class="sub">Seřazeno od nejhoršího průměru, neomluvení na konci. Klikni na hráče → jeho karta.</p></div>
       <button class="btn" type="button" id="tymKarta">Karta týmu</button></div>
       <div class="tbl-wrap">
         <table>
           <thead><tr>
             <th>Hráč</th>
-            <th class="num">Průměr</th>
-            <th>Stav</th>
-            <th>Změna</th>
-            <th>Trend</th>
-            <th>Nejslabší / mimo fotbal</th>
-            <th class="num">Zátěž</th>
-            <th class="num">Čas</th>
+            <th class="num">Průměr <button type="button" class="ib" aria-label="Vysvětlení" data-i="Pohoda hráče v tomhle týdnu, 1–10, vyšší = líp (stejný výpočet jako průměr týmu).">i</button></th>
+            <th>Stav <button type="button" class="ib" aria-label="Vysvětlení" data-i="Dobrý týden = průměr nad 6. Slabší = 4–6. Náročný = 4 a méně, nebo jakákoli odpověď v extrému. Neomluveno = nevyplnil a neomluvil se.">i</button></th>
+            <th>Změna <button type="button" class="ib" aria-label="Vysvětlení" data-i="Porovnání s jeho normálem = typická hodnota z jeho posledních až 6 vyplněných týdnů (ne s minulým týdnem). „=“ v normálu · ▲ zelená = lepší · ▼ červená = nevysvětlený pokles (náročnost týdne se nezvedla a netýká se celého týmu) · ▼ šedá = vysvětlitelné (těžší týden nebo posun celého týmu). Potřebuje aspoň 3 vyplněné týdny. Najeď nebo ťukni na šipku pro čísla.">i</button></th>
+            <th>Trend <button type="button" class="ib" aria-label="Vysvětlení" data-i="Malý graf jeho průměru za posledních 6 týdnů s daty. Tečka = poslední týden.">i</button></th>
+            <th>Nejslabší / mimo fotbal <button type="button" class="ib" aria-label="Vysvětlení" data-i="Až 3 otázky, kde mu ten týden vyšlo nejhůř, a štítky, co ho zatěžovalo mimo fotbal.">i</button></th>
+            <th class="num">Zátěž <button type="button" class="ib" aria-label="Vysvětlení" data-i="Jak náročný mu týden přišel: 1 lehký – 10 vyčerpávající.">i</button></th>
+            <th class="num">Čas <button type="button" class="ib" aria-label="Vysvětlení" data-i="Jak dlouho vyplňoval. Pod 20 s = pravděpodobně proklikal.">i</button></th>
           </tr></thead>
           <tbody id="tbody"></tbody>
         </table>
@@ -291,18 +296,18 @@
 
     <!-- HLEDAT -->
     <div class="card" id="hledatCard">
-      <h2>Hledat</h2>
+      <h2>Hledat <button type="button" class="ib" aria-label="Vysvětlení" data-i="Vybereš období, co tě zajímá a jak to počítat. Výsledek je seznam kluků; klik otevře jeho kartu za stejné období.">i</button></h2>
       <p class="sub">Najdi kohokoli podle čehokoli — třeba kdo měl v listopadu nejhorší chuť do fotbalu, kdo má průměr pod 5, kdo měl stres 8+ aspoň 2×.</p>
       <div class="controls fgrid">
-        <div class="f"><label class="fl" for="hObd">Období</label><select id="hObd"></select></div>
+        <div class="f"><label class="fl" for="hObd">Období <button type="button" class="ib" aria-label="Vysvětlení" data-i="Za jaké týdny se hledá. „Vybraný týden nahoře“ = týden ze selektoru úplně nahoře.">i</button></label><select id="hObd"></select></div>
         <div class="f" id="hVlastni" hidden style="display:flex;gap:8px;min-width:300px">
           <div style="flex:1"><label class="fl" for="hOd">Od</label><select id="hOd"></select></div>
           <div style="flex:1"><label class="fl" for="hDo">Do</label><select id="hDo"></select></div>
         </div>
-        <div class="f"><label class="fl" for="hCo">Co</label><select id="hCo"></select></div>
-        <div class="f" id="hJakW"><label class="fl" for="hJak">Jak počítat</label><select id="hJak">
+        <div class="f"><label class="fl" for="hCo">Co <button type="button" class="ib" aria-label="Vysvětlení" data-i="U otázek se hledá podle čísla přesně tak, jak kluci odpověděli (stres 9 = vysoký stres). Řazení „od nejhoršího“ ví, že u stresu, únavy a bolesti je horší vyšší číslo.">i</button></label><select id="hCo"></select></div>
+        <div class="f" id="hJakW"><label class="fl" for="hJak">Jak počítat <button type="button" class="ib" aria-label="Vysvětlení" data-i="Průměr za období = průměr jeho odpovědí. Nejhorší týden = jeho nejhorší hodnota v období. Kolikrát splnil podmínku = kolik týdnů platila podmínka (vyplň Podmínku, Hodnotu a „Aspoň ×“).">i</button></label><select id="hJak">
           <option value="avg">Průměr za období</option><option value="min">Nejhorší týden</option><option value="cnt">Kolikrát splnil podmínku</option></select></div>
-        <div class="f n"><label class="fl" for="hOp">Podmínka</label><select id="hOp"><option value="">—</option><option value="<=">≤</option><option value=">=">≥</option></select></div>
+        <div class="f n"><label class="fl" for="hOp">Podmínka <button type="button" class="ib" aria-label="Vysvětlení" data-i="Volitelné. Např. ≤ 5 = jen kluci s hodnotou 5 a méně.">i</button></label><select id="hOp"><option value="">—</option><option value="<=">≤</option><option value=">=">≥</option></select></div>
         <div class="f n"><label class="fl" for="hVal">Hodnota</label><input id="hVal" type="number" step="0.5" min="0" max="30" inputmode="decimal"></div>
         <div class="f n" id="hNW" hidden><label class="fl" for="hN">Aspoň ×</label><input id="hN" type="number" min="1" max="30" value="2" inputmode="numeric"></div>
         <div class="f"><label class="fl" for="hSort">Řadit</label><select id="hSort"><option value="worst">Od nejhoršího</option><option value="best">Od nejlepšího</option><option value="jmeno">Podle jména</option></select></div>
@@ -313,7 +318,7 @@
 
     <!-- GRAF -->
     <div class="card">
-      <h2>Průměr týmu v čase</h2>
+      <h2>Průměr týmu v čase <button type="button" class="ib" aria-label="Vysvětlení" data-i="Průměrná pohoda týmu po týdnech, jen z vyplněných check-inů. Najeď na bod pro číslo.">i</button></h2>
       <p class="sub" id="grafSub">Vyšší je lepší. Počítá se jen z vyplněných check-inů.</p>
       <div class="chart" id="chartBox">
         <svg id="chart" viewBox="0 0 720 240" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Průměr týmu po týdnech</title></svg>
@@ -323,14 +328,14 @@
 
     <!-- VZKAZY -->
     <div class="card">
-      <h2>Vzkazy a měsíční ohlédnutí</h2>
+      <h2>Vzkazy a měsíční ohlédnutí <button type="button" class="ib" aria-label="Vysvětlení" data-i="Vše, co kluci napsali vlastními slovy (vzkaz trenérům, měsíční ohlédnutí), od nejnovějšího. Po období je najdeš i v kartě hráče nebo týmu.">i</button></h2>
       <p class="sub">Od nejnovějších. Tohle se nikde jinde nezobrazuje — projdi to.</p>
       <div id="vzkazy"></div>
     </div>
 
     <!-- KVALITA -->
     <div class="card">
-      <h2>Kvalita vyplnění</h2>
+      <h2>Kvalita vyplnění <button type="button" class="ib" aria-label="Vysvětlení" data-i="Upozorní na check-iny vyplněné za méně než 20 s, nebo kde je skoro všude stejné číslo.">i</button></h2>
       <p class="sub">Komu to nesedí — buď to proklikal, nebo dal všude stejné číslo.</p>
       <div id="kvalita"></div>
     </div>
@@ -367,6 +372,7 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ipop" id="ipop" role="tooltip" hidden></div>
 
 <script>
 /* ===== Konfigurace ===== */
@@ -1019,11 +1025,11 @@ function kOvladani(){
   const hr = aktivniSoupiska(K.tym);
   let h = '<div class="controls kctl">';
   h += '<div class="f"><label class="fl" for="kKdo">Kdo</label>' + kSel('kKdo', [['', 'Celý tým']].concat(hr.map(p => [String(p.facr_id), jmeno(p)])), K.mode === 'tym' ? '' : K.id) + '</div>';
-  h += '<div class="f"><label class="fl" for="kTyp">Období</label>' + kSel('kTyp', [['mesic','Měsíc'],['tyden','Týden'],['vlastni','Vlastní od–do'],['sezona','Celá sezona']], K.typ) + '</div>';
+  h += '<div class="f"><label class="fl" for="kTyp">Období' + ib(KI.obdCtl) + '</label>' + kSel('kTyp', [['mesic','Měsíc'],['tyden','Týden'],['vlastni','Vlastní od–do'],['sezona','Celá sezona']], K.typ) + '</div>';
   if (K.typ === 'mesic') h += '<div class="f"><label class="fl" for="kVal">Měsíc</label>' + kSel('kVal', mesice().slice().reverse().map(m => [m, obdobiLabel(m)]), K.val) + '</div>';
   if (K.typ === 'tyden') h += '<div class="f"><label class="fl" for="kVal">Týden</label>' + kSel('kVal', wOpts(), K.val) + '</div>';
   if (K.typ === 'vlastni') h += '<div class="f"><label class="fl" for="kOd">Od</label>' + kSel('kOd', wOpts(), K.od) + '</div><div class="f"><label class="fl" for="kDo">Do</label>' + kSel('kDo', wOpts(), K.do) + '</div>';
-  h += '<div class="f"><label class="fl" for="kCmp">Porovnat s</label>' + kSel('kCmp', [['pred','Předchozí stejně dlouhé období'],['vlastni','Vlastní období'],['zadne','Bez porovnání']], K.cmp) + '</div>';
+  h += '<div class="f"><label class="fl" for="kCmp">Porovnat s' + ib(KI.cmpCtl) + '</label>' + kSel('kCmp', [['pred','Předchozí stejně dlouhé období'],['vlastni','Vlastní období'],['zadne','Bez porovnání']], K.cmp) + '</div>';
   if (K.cmp === 'vlastni') h += '<div class="f"><label class="fl" for="kCod">Srovnání od</label>' + kSel('kCod', wOpts(), K.cod) + '</div><div class="f"><label class="fl" for="kCdo">Srovnání do</label>' + kSel('kCdo', wOpts(), K.cdo) + '</div>';
   return h + '</div>';
 }
@@ -1053,7 +1059,32 @@ function openKarta(mode, id, opts){
 function closeKarta(){ document.getElementById('karta').hidden = true; document.body.classList.remove('noscroll'); K = null; }
 
 /* ---------- vykreslení karty ---------- */
-function kpiBox(lbl, val, note, cls){ return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><div class="lbl">' + lbl + '</div><div class="num">' + val + '</div><div class="note">' + note + '</div></div>'; }
+function ib(t){ return ' <button type="button" class="ib" aria-label="Vysvětlení" data-i="' + esc(t) + '">i</button>'; }
+function rozsah(ws){ if (!ws || !ws.length) return ''; const a = ws[0], b = ws[ws.length-1]; const ma = wMonday(a), mb = wMonday(b); mb.setUTCDate(mb.getUTCDate() + 6);
+  return (ws.length === 1 ? wShort(a) : wShort(a) + '–' + wShort(b)) + ', ' + ma.getUTCDate() + '. ' + (ma.getUTCMonth()+1) + '. – ' + mb.getUTCDate() + '. ' + (mb.getUTCMonth()+1) + '. ' + mb.getUTCFullYear(); }
+function kpiBox(lbl, val, note, cls, info){ return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><div class="lbl">' + lbl + (info ? ib(info) : '') + '</div><div class="num">' + val + '</div><div class="note">' + note + '</div></div>'; }
+const KI = {
+  nar: 'Průměr odpovědí na otázku „Náročnost týdne“ ve vybraném období. 1 = lehký, 10 = vyčerpávající. Do průměru pohody se nepočítá.',
+  mimo: 'Průměr odpovědí na „Zátěž mimo fotbal“ (škola, doma, osobní věci) ve vybraném období. 10 = hodně. Do průměru pohody se nepočítá.',
+  vypl: 'Kolik týdnů z vybraného období vyplnil. Omluvené týdny jsou pod číslem zvlášť.',
+  bez: 'Uzavřené týdny v období, kdy nevyplnil a neomluvil se. Běžící týden se nepočítá.',
+  hl: 'Automatický výtah z dat — jen fakta, žádné rady. Červená čára = výrazné (extrém, nevysvětlený pokles, opakovaně bez omluvy). Oranžová = horší než jeho normál nebo opakovaně slabší. Šedá = informace (omluvy, štítky, texty). Zelená = zlepšení. „Normál“ = typická hodnota z jeho 6 týdnů před obdobím.',
+  hlT: 'Automatický výtah z dat celého týmu — jen fakta, žádné rady. Červená = výrazné (opakovaně bez omluvy, nevysvětlený pokles), oranžová = zhoršení nebo opakovaná červená zóna, šedá = informace, zelená = zlepšení.',
+  graf: 'Plná čára = jeho průměr po týdnech. Čárkovaně = průměr týmu. Šedé sloupce = jak náročný mu týden přišel. Kolečko s písmenem = omluven (první písmeno důvodu), ✕ = nevyplnil bez omluvy. U krátkého období se ukazuje 8 týdnů pro kontext. Najeď na bod pro číslo.',
+  grafT: 'Čára = průměr pohody týmu po týdnech. Šedé sloupce = průměrná náročnost týdne. U krátkého období se ukazuje 8 týdnů pro kontext.',
+  tab: 'Každý sloupec = jeden týden (najeď na hlavičku pro data). Čísla jsou přesně, jak odpověděl. Řádek Stav: tečka = barva stavu, zkratka = omluven (důvod), ✕ = bez omluvy (klik = zapsat omluvu zpětně).',
+  tabT: 'Každý sloupec = jeden týden, v buňkách průměr týmu. Vyplněnost = podíl odevzdaných check-inů z dostupných kluků (bez omluvených).',
+  delta: 'Změna proti srovnávacímu období. U otázek se šipka ukáže až při rozdílu aspoň 1 bod, u průměru 0,5. ▲ = lepší, ▼ = horší — u stresu, únavy a bolesti je „lepší“ nižší číslo. „=“ = beze změny.',
+  vyplnenost: 'Podíl odevzdaných check-inů ze všech, které se v období daly čekat (kluci × týdny), bez omluvených.',
+  bezT: 'Součet týdnů bez omluvy za všechny kluky (1 kluk × 2 týdny = 2). Běžící týden se nepočítá.',
+  redT: 'Kolikrát byl některý kluk v období v červené zóně (1 kluk × 2 týdny = 2).',
+  cmpCtl: '„Předchozí stejně dlouhé období“ = stejný počet týdnů těsně před vybraným obdobím (u měsíce předchozí měsíc). „Vlastní“ = vybereš od–do sám. Srovnání se ukáže pod velkými čísly a ve sloupcích Srovnání a Δ.',
+  obdCtl: 'Za jaké týdny se karta počítá: měsíc, jeden týden, vlastní rozsah nebo celá sezona. Týden patří do měsíce, ve kterém má čtvrtek.'
+};
+function prumInfo(P){ return 'Průměrná pohoda za vybrané období (' + rozsah(P.weeks) + '), 1–10, vyšší = líp. Malé číslo pod tím = stejný průměr ve srovnávacím období' + (P.cw ? ' (' + rozsah(P.cw) + ')' : '') + '. Šipka ▲/▼ až při rozdílu aspoň 0,5.'; }
+function thObd(P){ return '<th class="num">Období' + ib('Průměr za vybrané období: ' + P.label + ' (' + rozsah(P.weeks) + '). Změníš nahoře v „Období“.') + '<small>' + esc(P.label) + '</small></th>'; }
+function thCmp(P){ return '<th class="num">Srovnání' + ib('Průměr za srovnávací období: ' + P.cl + ' (' + rozsah(P.cw) + '). Změníš nahoře v „Porovnat s“.') + '<small>' + esc(P.cl) + '</small></th>'; }
+function thDelta(){ return '<th>Δ' + ib(KI.delta) + '</th>'; }
 function textyHtml(list, sJmenem){
   if (!list.length) return '<p class="prazdno">V tomhle období nic nenapsal' + (sJmenem ? 'i' : '') + '.</p>';
   return list.map(x => '<div class="vzkaz"><div>' + (sJmenem ? '<span class="kdo">' + esc(x.r.prijmeni) + ' ' + esc(x.r.jmeno) + '</span>' : '') +
@@ -1078,24 +1109,24 @@ function renderKarta(){
     const d = (CS && S.avg !== null && CS.avg !== null) ? S.avg - CS.avg : null;
     const closedN = P.weeks.filter(w => wCmp(w, wNow()) < 0).length;
     h += '<div class="kpis">' +
-      kpiBox('Průměr · ' + esc(P.label), f1(S.avg) + ' ' + arrowDelta(d, 0.5), C ? ('srovnání ' + esc(P.cl) + ': ' + f1(CS.avg)) : 'bez srovnání') +
-      kpiBox('Náročnost týdnů', f1(S.it.load.raw), 'průměr, 10 = vyčerpávající') +
-      kpiBox('Zátěž mimo fotbal', f1(S.it.offload.raw), 'průměr, 10 = hodně') +
-      kpiBox('Vyplnil', S.vypl + '/' + P.weeks.length, S.oml.length ? ('omluven ' + S.oml.length + '×') : 'týdnů v období') +
-      kpiBox('Bez omluvy', String(S.neoml.length), closedN < P.weeks.length ? 'běžící týden se nepočítá' : 'týdnů v období', S.neoml.length ? 'alarm' : '') + '</div>';
-    h += '<div class="card"><h2>Na co nezapomenout</h2><p class="sub">Vytaženo z dat — co si s ním probereš, je na tobě.</p>' + hlHtml(hlHrace(K.id, P, C, tym)) + '</div>';
+      kpiBox('Průměr · ' + esc(P.label), f1(S.avg) + ' ' + arrowDelta(d, 0.5), C ? ('srovnání ' + esc(P.cl) + ': ' + f1(CS.avg)) : 'bez srovnání', '', prumInfo(P)) +
+      kpiBox('Náročnost týdnů', f1(S.it.load.raw), 'průměr, 10 = vyčerpávající', '', KI.nar) +
+      kpiBox('Zátěž mimo fotbal', f1(S.it.offload.raw), 'průměr, 10 = hodně', '', KI.mimo) +
+      kpiBox('Vyplnil', S.vypl + '/' + P.weeks.length, S.oml.length ? ('omluven ' + S.oml.length + '×') : 'týdnů v období', '', KI.vypl) +
+      kpiBox('Bez omluvy', String(S.neoml.length), closedN < P.weeks.length ? 'běžící týden se nepočítá' : 'týdnů v období', S.neoml.length ? 'alarm' : '', KI.bez) + '</div>';
+    h += '<div class="card"><h2>Na co nezapomenout' + ib(KI.hl) + '</h2><p class="sub">Vytaženo z dat — co si s ním probereš, je na tobě.</p>' + hlHtml(hlHrace(K.id, P, C, tym)) + '</div>';
     const lines = [
       { cls: 'kline2', vals: gW.map(w => teamAvg(w, tym)) },
       { cls: 'line', dots: true, vals: gW.map(w => { const r = rowOf(w, K.id); return r ? skore(r) : null; }) }];
     const bars = gW.map(w => { const r = rowOf(w, K.id); return r ? num(r.load) : null; });
     const marks = gW.map((w, i) => { const s = stavTydne(K.id, w); if (s.k === 'omluven') return { i, t: 'oml', l: String(s.a.duvod || '?').charAt(0), d: s.a.duvod }; if (s.k === 'neomluven' && wCmp(w, wNow()) < 0) return { i, t: 'neo' }; return null; });
-    h += '<div class="card"><h2>Průběh</h2><p class="sub">' + (gW.length > P.weeks.length ? 'Posledních 8 týdnů do konce období. ' : '') +
+    h += '<div class="card"><h2>Průběh' + ib(KI.graf) + '</h2><p class="sub">' + (gW.length > P.weeks.length ? 'Posledních 8 týdnů do konce období. ' : '') +
       '<span class="lg lg-p"></span> jeho průměr · <span class="lg lg-t"></span> průměr týmu · <span class="lg lg-b"></span> náročnost týdne · Z/N/Š/D/J = omluven (důvod) · ✕ = bez omluvy</p><div class="chart">' +
       kGraf(gW, lines, bars, marks, 'Průměr hráče po týdnech') + '</div></div>';
     // tabulka po týdnech
-    let t = '<div class="card"><h2>Odpovědi po týdnech</h2><p class="sub">Čísla jsou přesně, jak odpověděl (1–10). Barva: <span class="c-crit pad">extrém špatně</span> <span class="c-warn pad">slabé</span> <span class="c-top pad">výborné</span>. Δ = změna proti srovnání.</p><div class="tbl-wrap"><table class="ktab"><thead><tr><th>Položka</th>';
+    let t = '<div class="card"><h2>Odpovědi po týdnech' + ib(KI.tab) + '</h2><p class="sub">Čísla jsou přesně, jak odpověděl (1–10). Barva: <span class="c-crit pad">extrém špatně</span> <span class="c-warn pad">slabé</span> <span class="c-top pad">výborné</span>. Δ = změna proti srovnání.</p><div class="tbl-wrap"><table class="ktab"><thead><tr><th>Položka</th>';
     P.weeks.forEach(w => t += '<th class="num" title="' + esc(wDates(w)) + '">' + esc(wShort(w)) + '</th>');
-    t += '<th class="num">Období</th>' + (C ? '<th class="num">Srovnání</th><th>Δ</th>' : '') + '</tr></thead><tbody>';
+    t += thObd(P) + (C ? thCmp(P) + thDelta() : '') + '</tr></thead><tbody>';
     t += '<tr><td class="who">Stav</td>' + P.weeks.map(w => { const s = stavTydne(K.id, w);
       if (s.k === 'vyplnil') { const b = stav(s.r); return '<td class="num"><span class="dotst ' + b.c + '" title="' + esc(b.t) + '"></span></td>'; }
       if (s.k === 'omluven') return '<td class="num"><span class="omc" title="' + esc(s.a.duvod) + '">' + esc(String(s.a.duvod).slice(0, 3)) + '</span></td>';
@@ -1122,18 +1153,18 @@ function renderKarta(){
     const neoAll = hr.reduce((n, p) => n + statHrace(String(p.facr_id), P.weeks, tym).neoml.length, 0);
     const redAll = hr.reduce((n, p) => n + statHrace(String(p.facr_id), P.weeks, tym).red.length, 0);
     h += '<div class="kpis">' +
-      kpiBox('Průměr týmu · ' + esc(P.label), f1(T.avg) + ' ' + arrowDelta(d, 0.5), C ? ('srovnání ' + esc(P.cl) + ': ' + f1(TC.avg)) : 'bez srovnání') +
-      kpiBox('Náročnost týdnů', f1(T.it.load.raw), 'průměr, 10 = vyčerpávající') +
-      kpiBox('Vyplněnost', T.fill === null ? '–' : Math.round(T.fill) + ' %', 'z dostupných (bez omluvených)') +
-      kpiBox('Bez omluvy', String(neoAll), 'hráčo-týdnů v období', neoAll ? 'alarm' : '') +
-      kpiBox('Červená zóna', String(redAll), 'hráčo-týdnů v období', redAll ? 'alarm' : '') + '</div>';
-    h += '<div class="card"><h2>Na co nezapomenout</h2><p class="sub">Vytaženo z dat — co z toho vezmeš do kabiny, je na tobě.</p>' + hlHtml(hlTymu(P, C, tym)) + '</div>';
+      kpiBox('Průměr týmu · ' + esc(P.label), f1(T.avg) + ' ' + arrowDelta(d, 0.5), C ? ('srovnání ' + esc(P.cl) + ': ' + f1(TC.avg)) : 'bez srovnání', '', prumInfo(P)) +
+      kpiBox('Náročnost týdnů', f1(T.it.load.raw), 'průměr, 10 = vyčerpávající', '', KI.nar) +
+      kpiBox('Vyplněnost', T.fill === null ? '–' : Math.round(T.fill) + ' %', 'z dostupných (bez omluvených)', '', KI.vyplnenost) +
+      kpiBox('Bez omluvy', String(neoAll), 'hráčo-týdnů v období', neoAll ? 'alarm' : '', KI.bezT) +
+      kpiBox('Červená zóna', String(redAll), 'hráčo-týdnů v období', redAll ? 'alarm' : '', KI.redT) + '</div>';
+    h += '<div class="card"><h2>Na co nezapomenout' + ib(KI.hlT) + '</h2><p class="sub">Vytaženo z dat — co z toho vezmeš do kabiny, je na tobě.</p>' + hlHtml(hlTymu(P, C, tym)) + '</div>';
     const lines = [{ cls: 'line', dots: true, vals: gW.map(w => teamAvg(w, tym)) }];
     const bars = gW.map(w => { const m = IDX[w] || {}; return mean(Object.keys(m).map(k => m[k]).filter(r => !tym || r.kategorie === tym).map(r => num(r.load)).filter(x => x !== null)); });
-    h += '<div class="card"><h2>Průběh</h2><p class="sub"><span class="lg lg-p"></span> průměr týmu · <span class="lg lg-b"></span> průměrná náročnost týdne</p><div class="chart">' + kGraf(gW, lines, bars, [], 'Průměr týmu po týdnech') + '</div></div>';
-    let t = '<div class="card"><h2>Položky po týdnech</h2><p class="sub">Průměr týmu v jednotlivých otázkách (1–10, jak odpovídali). Δ = změna proti srovnání.</p><div class="tbl-wrap"><table class="ktab"><thead><tr><th>Položka</th>';
+    h += '<div class="card"><h2>Průběh' + ib(KI.grafT) + '</h2><p class="sub"><span class="lg lg-p"></span> průměr týmu · <span class="lg lg-b"></span> průměrná náročnost týdne</p><div class="chart">' + kGraf(gW, lines, bars, [], 'Průměr týmu po týdnech') + '</div></div>';
+    let t = '<div class="card"><h2>Položky po týdnech' + ib(KI.tabT) + '</h2><p class="sub">Průměr týmu v jednotlivých otázkách (1–10, jak odpovídali). Δ = změna proti srovnání.</p><div class="tbl-wrap"><table class="ktab"><thead><tr><th>Položka</th>';
     P.weeks.forEach(w => t += '<th class="num" title="' + esc(wDates(w)) + '">' + esc(wShort(w)) + '</th>');
-    t += '<th class="num">Období</th>' + (C ? '<th class="num">Srovnání</th><th>Δ</th>' : '') + '</tr></thead><tbody>';
+    t += thObd(P) + (C ? thCmp(P) + thDelta() : '') + '</tr></thead><tbody>';
     const wT = P.weeks.map(w => statTymu([w], tym));
     t += '<tr><td class="who">Průměr</td>' + wT.map(x => '<td class="num"><b>' + f1(x.avg) + '</b></td>').join('') + '<td class="num"><b>' + f1(T.avg) + '</b></td>' + (C ? '<td class="num">' + f1(TC.avg) + '</td><td>' + arrowDelta(d, 0.5) + '</td>' : '') + '</tr>';
     t += '<tr><td>Vyplněnost</td>' + wT.map(x => '<td class="num slabe">' + (x.fill === null ? '' : Math.round(x.fill) + '%') + '</td>').join('') + '<td class="num">' + (T.fill === null ? '–' : Math.round(T.fill) + '%') + '</td>' + (C ? '<td class="num">' + (TC.fill === null ? '–' : Math.round(TC.fill) + '%') + '</td><td></td>' : '') + '</tr>';
@@ -1145,7 +1176,7 @@ function renderKarta(){
     h += t;
     const pr = hr.map(p => { const id = String(p.facr_id); const s = statHrace(id, P.weeks, tym), c = C ? statHrace(id, C, tym) : null; return { p, id, s, c, d: (c && s.avg !== null && c.avg !== null) ? s.avg - c.avg : null }; })
       .sort((a, b) => (a.d === null ? 99 : a.d) - (b.d === null ? 99 : b.d) || (a.s.avg === null ? 99 : a.s.avg) - (b.s.avg === null ? 99 : b.s.avg));
-    h += '<div class="card"><h2>Hráči v období</h2><p class="sub">Seřazeno od největšího poklesu. Klik → karta hráče za stejné období.</p><div class="tbl-wrap"><table><thead><tr><th>Hráč</th><th class="num">Průměr</th>' + (C ? '<th class="num">Srovnání</th><th>Δ</th>' : '') + '<th class="num">Vyplnil</th><th class="num">Omluven</th><th class="num">Bez omluvy</th><th class="num">Červená</th></tr></thead><tbody>' +
+    h += '<div class="card"><h2>Hráči v období</h2><p class="sub">Seřazeno od největšího poklesu. Klik → karta hráče za stejné období.</p><div class="tbl-wrap"><table><thead><tr><th>Hráč</th>' + thObd(P).replace('Období', 'Průměr') + (C ? thCmp(P) + thDelta() : '') + '<th class="num">Vyplnil' + ib(KI.vypl) + '</th><th class="num">Omluven' + ib('Kolik týdnů v období byl omluvený.') + '</th><th class="num">Bez omluvy' + ib(KI.bez) + '</th><th class="num">Červená' + ib('Kolik týdnů v období byl v červené zóně (průměr 4 a méně nebo odpověď v extrému).') + '</th></tr></thead><tbody>' +
       pr.map(x => '<tr class="klik" data-karta="' + esc(x.id) + '"><td class="who">' + esc(jmeno(x.p)) + '</td><td class="num"><b>' + f1(x.s.avg) + '</b></td>' + (C ? '<td class="num">' + f1(x.c.avg) + '</td><td>' + arrowDelta(x.d, 0.5) + '</td>' : '') +
         '<td class="num">' + x.s.vypl + '/' + P.weeks.length + '</td><td class="num">' + (x.s.oml.length || '') + '</td><td class="num ' + (x.s.neoml.length ? 'tcrit' : '') + '">' + (x.s.neoml.length || '') + '</td><td class="num">' + (x.s.red.length || '') + '</td></tr>').join('') + '</tbody></table></div></div>';
     const vsechny = []; hr.forEach(p => statHrace(String(p.facr_id), P.weeks, tym).texty.forEach(x => vsechny.push(x)));
@@ -1287,6 +1318,27 @@ function overOmluvu(rec, pokus){
 }
 let TOAST_T = null;
 function toast(t, err){ const el = document.getElementById('toast'); el.textContent = t; el.className = 'toast on' + (err ? ' err' : ''); clearTimeout(TOAST_T); TOAST_T = setTimeout(() => el.className = 'toast', err ? 8000 : 3500); }
+
+/* ===== „i" vysvětlivky ===== */
+let IB_OPEN = null;
+function ipopZavri(){ const p = document.getElementById('ipop'); if (p) p.hidden = true; if (IB_OPEN) IB_OPEN.setAttribute('aria-expanded', 'false'); IB_OPEN = null; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ib');
+  if (!b) { if (IB_OPEN && !e.target.closest('#ipop')) ipopZavri(); return; }
+  e.preventDefault(); e.stopPropagation();
+  if (IB_OPEN === b) { ipopZavri(); return; }
+  ipopZavri();
+  const p = document.getElementById('ipop');
+  p.textContent = b.dataset.i; p.hidden = false;
+  const r = b.getBoundingClientRect(), w = p.offsetWidth, hgt = p.offsetHeight;
+  let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+  let top = r.bottom + 8; if (top + hgt > window.innerHeight - 8) top = Math.max(8, r.top - hgt - 8);
+  p.style.left = left + 'px'; p.style.top = top + 'px';
+  b.setAttribute('aria-expanded', 'true'); IB_OPEN = b;
+}, true);
+window.addEventListener('scroll', ipopZavri, true);
+window.addEventListener('resize', ipopZavri);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ipopZavri(); });
 
 /* ===== Kliky (delegace) ===== */
 document.addEventListener('click', e => {
